@@ -1,0 +1,554 @@
+[
+[
+"Superior Morale",
+"Fire 1",
+false,
+"+1 Morale (stackable)"
+],
+[
+"Wasteland Survival",
+"Fire 1 & Death 1",
+false,
+"Wasteland Survival (innate)"
+],
+[
+"Fire Resistance",
+"Fire 2",
+false,
+"+5 Fire Resistance (stackable)"
+],
+[
+"Attack Skill",
+"Fire 2",
+false,
+"+1 Attack Skill (stackable)"
+],
+[
+"Inspirational Presence",
+"Fire 3",
+false,
+"Inspirational (+1), +50 Leadership (innate and stackable)"
+],
+[
+"Righteous Wrath",
+"Fire 4",
+false,
+"Righteous Fury when a sacred within 2 squares dies (Temporary Att +3, Str +3, Morale +6)"
+],
+[
+"Death Explosion",
+"Fire 5",
+true,
+"Explode on Death (10 AP Fire DMG, AOE = 4+Size)"
+],
+[
+"Heat Aura",
+"Fire 5",
+true,
+"Heat Aura, +10 Fire Resistance"
+],
+[
+"Fire Shield",
+"Fire 6",
+true,
+"Fire Shield (7)"
+],
+[
+"Flaming Weapons",
+"Fire 7",
+true,
+"Flaming Weapons (8 AP Fire DMG on hit)"
+],
+[
+"Unbearable Splendour",
+"Fire 8 & Astral 4",
+true,
+"Sight Vengeance (attacker is blinded unless MR negates)"
+],
+[
+"Precision",
+"Air 1",
+false,
+"+1 Precision (stackable)"
+],
+[
+"Shock Resistance",
+"Air 2",
+false,
+"+5 Shock Resistance (stackable)"
+],
+[
+"Farshot",
+"Air 2",
+false,
+"+30% Range (weapons only, stackable)"
+],
+[
+"Awareness",
+"Air 3",
+false,
+"Unsurroundable (2) (stackable)"
+],
+[
+"Swiftness",
+"Air 4",
+false,
+"Swiftness (30), +1 Defence Skill (stackable)"
+],
+[
+"Storm Flight",
+"Air 4",
+false,
+"Storm Immunity"
+],
+[
+"Wind Walker",
+"Air 5",
+true,
+"+6 Map Movement (innate)"
+],
+[
+"Weightlessness",
+"Air 5 & Earth 1",
+true,
+"Floating, Halved Armor Encumbrance"
+],
+[
+"Air Shield",
+"Air 6",
+true,
+"Air Shield (80)"
+],
+[
+"Thunder Weapons",
+"Air 7",
+true,
+"Shock Weapons (1 capped Shock DMG and 3 Shock FAT on hit)"
+],
+[
+"Charged Bodies",
+"Air 8",
+true,
+"Overcharged (20), +5 Shock Resistance"
+],
+[
+"Flight",
+"Air 9",
+true,
+"Flying"
+],
+[
+"Winter's Gift",
+"Water 1 & Cold Scale 1",
+false,
+"Snow Move (innate)"
+],
+[
+"Swamp Survival",
+"Water 1 & Nature 1",
+false,
+"Swamp Survival (innate)"
+],
+[
+"Cold Resistance",
+"Water 2",
+false,
+"+5 Cold Resistance (stackable)"
+],
+[
+"Swimming",
+"Water 2",
+false,
+"Swimming (innate)"
+],
+[
+"Defence Skill",
+"Water 2",
+false,
+"+1 Defence Skill (stackable)"
+],
+[
+"Chill Aura",
+"Water 5",
+true,
+"Chill Aura, +10 Cold Resistance"
+],
+[
+"Slowing Weapons",
+"Water 5",
+true,
+"Weapons cast Slow on hit (-2 Att, -2 Def, acts 50% slower, MR negates)"
+],
+[
+"Vitriol Weapons",
+"Water 6 & Fire 2",
+true,
+"Acid Weapons (7 AP Acid DMG on hit)"
+],
+[
+"Water Breathing",
+"Water 6",
+true,
+"Water Breathing (innate)"
+],
+[
+"Frost Mist Weapons",
+"Water 7 & Cold Scale 1",
+true,
+"Weapons spread Cold Clouds (AOE 1, level 3)"
+],
+[
+"Quickness",
+"Water 9 & Magic Scale 1",
+true,
+"Quickness"
+],
+[
+"Mountain Survival",
+"Earth 1",
+false,
+"Mountain Survival (innate)"
+],
+[
+"Reinvigoration",
+"Earth 2",
+false,
+"Reinvigoration (1) (stackable)"
+],
+[
+"Strength of the Earth",
+"Earth 2",
+false,
+"+1 Strength (stackable)"
+],
+[
+"Unbreakable",
+"Earth 4",
+false,
+"Affliction Resistance (3)"
+],
+[
+"Larger",
+"Earth 4 & Nature 3",
+false,
+"Permanently Enlarged (innate)"
+],
+[
+"Reconstruction",
+"Earth 5",
+true,
+"Regeneration for Inanimates"
+],
+[
+"Resilience of the Earth",
+"Earth 6",
+true,
+"+10 Fire Resistance, +10 Shock Resistance"
+],
+[
+"Hard Skin",
+"Earth 6",
+true,
+"+5 Natural Protection"
+],
+[
+"Fortitude",
+"Earth 8",
+true,
+"All Three Physical Resistances"
+],
+[
+"Arcane Command",
+"Astral 1",
+false,
+"Magic Leadership (0→10, +25 otherwise) (innate and stackable)"
+],
+[
+"Magic Resistance",
+"Astral 2",
+false,
+"+1 Magic Resistance (stackable)"
+],
+[
+"Spirit Sight",
+"Astral 3 & Death 1",
+false,
+"Spirit Sight"
+],
+[
+"Solar Weapons",
+"Astral 3 & Fire 1",
+false,
+"Solar Weapons (4 AP Holy Fire DMG on hit)"
+],
+[
+"Far Caster",
+"Astral 4",
+false,
+"Far Caster (1, All)"
+],
+[
+"Arcane Finesse",
+"Astral 4",
+false,
+"+1 Penetration (also effects non-weapon attacks negated by MR)"
+],
+[
+"Magic Weapons",
+"Astral 5",
+true,
+"Weapons deal Magic damage"
+],
+[
+"Twist Fate",
+"Astral 6",
+true,
+"Twist Fate"
+],
+[
+"Fateweaving",
+"Astral 7 & Misfortune Scale 1",
+true,
+"Curses the Luck of attackers (MR negates)"
+],
+[
+"Etherealness",
+"Astral 8 & Magic Scale 2",
+true,
+"Ethereal"
+],
+[
+"Undying",
+"Death 1",
+false,
+"Reduces minimum Hit Points by 2 (stackable) Non-Undead & Unhealing units, if they have negative HP, will die at the end of the battle."
+],
+[
+"Undead Command",
+"Death 1",
+false,
+"+50 Undead Leadership (0→50, too) (innate and stackable)"
+],
+[
+"Half Dead",
+"Death 2 & Death Scale 2",
+false,
+"Need not Eat, Disease Resistance (80) (innate)"
+],
+[
+"Mending Bones",
+"Death 3",
+false,
+"Recuperation for the Undead (innate)"
+],
+[
+"Withering Weapons",
+"Death 4",
+false,
+"Weapons cast Decay if they deal damage (MR negates)"
+],
+[
+"Stygian Flesh",
+"Death 5",
+true,
+"Invulnerability (10)"
+],
+[
+"Reforming Flesh",
+"Death 6",
+true,
+"Regeneration (10%) for the Undead (includes Undead Inanimates)"
+],
+[
+"Reanimators",
+"Death 7",
+true,
+"50% of hits deal Unlife Damage (including spells), +5 Undead Leadership"
+],
+[
+"Death Weapons",
+"Death 8",
+true,
+"Deadly Weapons (2 AN DMG and Disease on hit, MR negates each independently)"
+],
+[
+"Fear",
+"Death 9 & Turmoil Scale 1",
+true,
+"Fear (5)"
+],
+[
+"Resilient",
+"Nature 1",
+false,
+"+1 Hit Point (stackable)"
+],
+[
+"Low Light Vision",
+"Nature 1",
+false,
+"Darkvision (50)"
+],
+[
+"Poison Resistance",
+"Nature 2",
+false,
+"+5 Poison Resistance (stackable)"
+],
+[
+"Forest Survival",
+"Nature 2",
+false,
+"Forest Survival (innate)"
+],
+[
+"Unaging",
+"Nature 3 & Magic Scale 1",
+false,
+"Unaging (75) (innate) Also adjusts the starting age of Sacred recruits down."
+],
+[
+"Poison Weapons",
+"Nature 4 & Death Scale 1",
+false,
+"Poisoned Weapons (5 AN Poison DMG on damage)"
+],
+[
+"Recuperation",
+"Nature 5",
+true,
+"Recuperation (requires a living body) (innate)"
+],
+[
+"Berserker",
+"Nature 5",
+true,
+"Berserker (+2)"
+],
+[
+"Barkskin",
+"Nature 6",
+true,
+"Barkskin (see Natural Protection for details)"
+],
+[
+"Regeneration",
+"Nature 7",
+true,
+"Regeneration (10%) (not for Inanimates)"
+],
+[
+"Undreaming",
+"Glamour 1",
+false,
+"Unsleeping (4)"
+],
+[
+"Heroism",
+"Glamour 1",
+false,
+"+35% Experience Gain (stackable)"
+],
+[
+"Quiet Stride",
+"Glamour 2",
+false,
+"+20 Stealth (does not affect the Stealth-less) (innate and stackable)"
+],
+[
+"True Sight",
+"Glamour 3",
+false,
+"True Sight"
+],
+[
+"Blur",
+"Glamour 3",
+false,
+"-2 Attack Skill for attackers (Glamour-like effect) Negated by True Sight, Spirit Sight, or a lack of sight."
+],
+[
+"Obfuscate",
+"Glamour 6",
+true,
+"Stealthy (40), +40 Stealth for the already-Stealthy (innate)"
+],
+[
+"Awe",
+"Glamour 6 & Fire 2",
+true,
+"Awe (3)"
+],
+[
+"Displacement",
+"Glamour 7",
+true,
+"-5 Attack Skill for attackers (Glamour-like effect) Replaces Blur, and has the same drawbacks."
+],
+[
+"Dread",
+"Glamour 7",
+true,
+"Dread (5), True Sight or Spirit Sight negates"
+],
+[
+"Luck",
+"Glamour 8 & Luck Scale 2",
+true,
+"Luck"
+],
+[
+"Strong Vitae",
+"Blood 1",
+false,
+"+1 Hit Point (stackable)"
+],
+[
+"Strength of the Blood",
+"Blood 2",
+false,
+"+1 Strength (stackable)"
+],
+[
+"Strong Blood",
+"Blood 3",
+false,
+"+5 Poison Resistance, Disease Resistance (80) (innate)"
+],
+[
+"Enchanted Blood",
+"Blood 3",
+false,
+"Regeneration (0.5), +1 Magic Resistance, Bleeding immunity"
+],
+[
+"Blood Surge",
+"Blood 4",
+false,
+"Blood Surge when killing a non-Inanimate (Temporary Att +3, Str +3, Def +1, +1 Reinvigoration)"
+],
+[
+"Blood Bond",
+"Blood 5",
+true,
+"Half of damage taken is dispersed to other Blood-Bonded within 5 squares"
+],
+[
+"Unholy Weapons",
+"Blood 6",
+true,
+"Unholy Weapons (15 AP DMG on hit, affects Sacreds & the Blessed only)"
+],
+[
+"Blood Vengeance",
+"Blood 7",
+true,
+"Blood Vengeance (Attacker also takes damage unless MR negates)"
+],
+[
+"Vampiric Weapons",
+"Blood 8 & Death 4",
+true,
+"Life-Draining Weapons (3 AN Drain DMG on damage)"
+]
+]
