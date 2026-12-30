@@ -490,6 +490,17 @@ def main():
             rosters[origins[n["name"]]["url"]].append(n)
     chapters = [s for s in secs if s["level"] == 1]
 
+    def write(file, title, body):
+        (SITE / file).write_text(page(title + " – Dominions 6 Manual", nav(chapters, secs, file, ref), body, True), "utf-8")
+
+    ref.chapter_pages(L, write)
+    ref.nation_pages(L, write, origins)
+    ref.launch_page(L, write)
+    repel = find(secs, "Melee combat/Repel")
+    length_html, length_text = ref.lengths.table(esc)  # needs the unit pages done first
+    if ref.lengths.unknown:
+        print("weapons without a length:", ", ".join(sorted(ref.lengths.unknown)))
+
     for ci, c in enumerate(chapters):
         out = []
         for s in (x for x in secs if x["file"] == c["file"]):
@@ -500,6 +511,8 @@ def main():
             if s["url"] in upd:
                 out.append(updates.render(upd[s["url"]]))
             out += [notes.render(*w) for w in wiki.get(s["url"], [])]
+            if s is repel:
+                out.append(length_html)
             if s["url"] in rosters:
                 out.append('<p class="kids xref"><b>Units and spells:</b> ' + " · ".join(
                     f'<a href="{n["file"]}">{esc(n["title"])} ({AGES[n["age"]]})</a>' for n in rosters[s["url"]]) + "</p>")
@@ -517,12 +530,6 @@ def main():
         out.append(f'<div class="pn">{"".join(pn)}</div>')
         (SITE / c["file"]).write_text(page(c["title"] + " – Dominions 6 Manual", nav(chapters, secs, c["file"], ref), "".join(out)), "utf-8")
 
-    def write(file, title, body):
-        (SITE / file).write_text(page(title + " – Dominions 6 Manual", nav(chapters, secs, file, ref), body, True), "utf-8")
-
-    ref.chapter_pages(L, write)
-    ref.nation_pages(L, write, origins)
-    ref.launch_page(L, write)
     new_html, new_rows = updates.whats_new(slug, places)
     write(updates.W, "What’s new", new_html)
 
@@ -533,6 +540,8 @@ def main():
         text = " ".join(block_text(b) for b in s["blocks"] if b["t"] not in ("lore", "img"))
         if s["url"] in upd:
             full += updates.text(upd[s["url"]])
+        if s is repel:
+            full += length_text
         if not text:
             text = "Includes: " + ", ".join(k["title"] for k in secs if k["parents"] and k["parents"][-1] is s)
         idx.append([history(s), " › ".join(s["path"][:-1]), s["url"], full, 0] + ([shorten(text, 340)] if text != full else []))

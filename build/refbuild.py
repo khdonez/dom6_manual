@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 import config
 import refconfig as RC
 import updates
+from weapons import Lengths
 
 esc = html.escape
 SPRITES = json.loads((Path(__file__).parent / "sprites.json").read_text("utf-8"))  # made by sprites.py
@@ -29,6 +30,7 @@ class Ref:
         self.entries, self.secs, self.files = [], [], []     # spells+items, sections, (file, title)
         self.used = defaultdict(set)
         self.unknown = Counter()
+        self.lengths = Lengths()
         self.prepare()
         self.check_index(printed_index)
 
@@ -183,7 +185,7 @@ class Ref:
         icons = "".join(f'<span class="nw">{icon(a, RC.PATHS[a]) if a != "?" else "?"}{b}</span>' for a, b in bits)
         return f'<abbr class="mp" data-w="{p}" title="{", ".join(RC.PATHS[a] + " " + b for a, b in bits)}"><span class="xref">{icons}</span></abbr>'
 
-    def stats(self, s, nation=None):
+    def stats(self, s, unit, nation=None):
         """A summoned creature: its basic stats as a strip of heatmap cells, then abilities and weapons."""
         head, sep, wpn = s.partition("Wpn: ")
         mount = ""
@@ -197,7 +199,7 @@ class Ref:
         cells = "".join(f'<span class="{"e" if k == "Enc" else "h"}{self.heat(k, v)}" data-l="{k}"><small class="xref">{k}</small>{esc(v)}</span>' for k, v in kv)
         rest = [", ".join(self.key(p, nation) for p in parts[len(STATS):])] if parts[len(STATS):] else []
         if wpn:
-            rest.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {esc(wpn, False)}</span>')
+            rest.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.lengths.html(wpn, unit, esc)}</span>')
         elif sep:
             rest.append('<span data-l="Wpn"></span>')
         return f'<div class="st">{cells}</div>' + " <i>·</i> ".join(rest + (mount or []))
@@ -266,7 +268,7 @@ class Ref:
             if r["abilities"]:
                 d.append(", ".join(self.key(p, n, mounts) for p in r["abilities"]))
             if r["weapons"]:
-                d.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {esc(r["weapons"], False)}</span>')
+                d.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.lengths.html(r["weapons"], r["raw"]["id"] if "raw" in r else SPRITES[key][0], esc)}</span>')
             d += [self.key(p, n, mounts) for p in r["mount"]]
             out.append(f'<tr class="u"><td colspan="{1 + len(COSTS) + len(STATS) + magic}"><div>{" <i>·</i> ".join(d)}</div></td></tr>')
         return "".join(out) + "</tbody></table></div>"
@@ -371,7 +373,7 @@ class Ref:
                 tds.append(f"<td>{v}</td>")
             out.append(f'<tr id="{e["id"]}">{"".join(tds)}</tr>')
             for u in r["units"]:
-                out.append(f'<tr class="u"><td class="spr">{self.sprite(u["name"] + "|" + u["stats"])}</td><td>{esc(u["name"], False)}</td><td colspan="{n - 2}">{self.stats(u["stats"], nation)}</td></tr>')
+                out.append(f'<tr class="u"><td class="spr">{self.sprite(u["name"] + "|" + u["stats"])}</td><td>{esc(u["name"], False)}</td><td colspan="{n - 2}">{self.stats(u["stats"], SPRITES[u["name"] + "|" + u["stats"]][0], nation)}</td></tr>')
             if r["desc"] or r["effect"]:
                 L.start(e)
                 fx = f'<div class="fx">{L.link(r["effect"])}</div>' if r["effect"] else ""  # linked first: it has the rules

@@ -87,7 +87,7 @@ def main():
     for name, p in pages.items():
         for r in p.refs:
             n += 1
-            if r.startswith(("https://illwiki.com/", "https://steamstore-a.akamaihd.net/news/externalpost/")):
+            if r.startswith(("https://illwiki.com/", "https://steamstore-a.akamaihd.net/news/externalpost/", "https://github.com/larzm42/dom6inspector")):
                 continue
             path, _, frag = r.partition("#")
             tgt = path or name

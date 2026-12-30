@@ -93,3 +93,4 @@ main.wide{max-width:72rem}main.wide>p{max-width:46rem}
 .sp{display:block;margin:0 auto}.ic{height:1.2em;width:1.4em;object-fit:contain;vertical-align:-.25em}.nw{white-space:nowrap;margin-right:.3em}.units th .ic{height:20px;width:22px;margin-bottom:2px}.units th{vertical-align:bottom}.units th.no,th.no{cursor:default}th.no::after{content:none}
 .ref.units td.spr{width:4rem;vertical-align:middle;padding:.2rem .3rem}.ref.units.all td.spr{width:2.8rem;padding:1px 2px}.units:not(.all) th::after{content:none}.units:not(.all) th[aria-sort=ascending]::after{content:" ↑"}.units:not(.all) th[aria-sort=descending]::after{content:" ↓"}
 .ref tr.u:has(.st) td.spr{background:var(--box);vertical-align:middle}
+.len{font:600 .85em var(--ui);color:var(--link);cursor:help}
