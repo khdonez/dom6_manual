@@ -78,7 +78,7 @@ main.wide{max-width:72rem}main.wide>p{max-width:46rem}
 .h0{background:var(--h0)}.e0{background:var(--e0)}.h1{background:var(--h1)}.e1{background:var(--e1)}.h2{background:var(--h2)}.e2{background:var(--e2)}.h3{background:var(--h3)}.e3{background:var(--e3)}.h4{background:var(--h4)}.e4{background:var(--e4)}.h5{background:var(--h5)}.e5{background:var(--e5)}.h6{background:var(--h6)}.e6{background:var(--e6)}
 .units{font-size:.84rem;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 .ref.units tbody tr,.ref.units tbody tr:nth-child(odd),.ref.units tbody tr.u,.ref.units tbody tr.u:nth-child(odd){background:none}
-.ref.units th,.ref.units td{padding:.28rem .4rem;border:0}.ref.units td[data-l]:not([data-l=Mag]),.ref.units th.n{text-align:right}
+.ref.units th,.ref.units td{padding:.28rem .4rem;border:0}.ref.units td[data-l]:not([data-l=Mag]),.ref.units td.n,.ref.units th.n{text-align:right}
 .ref.units td[class^=h],.ref.units td[class^=e]{color:var(--hx);border:1px solid var(--bg)}
 .ref.units td:first-child{width:auto}.ref.units tr:not(.u) td:nth-child(2){min-width:8rem}
 .ref.units tbody tr:not(.u) td{border-top:1px solid var(--line)}
@@ -93,4 +93,4 @@ main.wide{max-width:72rem}main.wide>p{max-width:46rem}
 .sp{display:block;margin:0 auto}.ic{height:1.2em;width:1.4em;object-fit:contain;vertical-align:-.25em}.nw{white-space:nowrap;margin-right:.3em}.units th .ic{height:20px;width:22px;margin-bottom:2px}.units th{vertical-align:bottom}.units th.no,th.no{cursor:default}th.no::after{content:none}
 .ref.units td.spr{width:4rem;vertical-align:middle;padding:.2rem .3rem}.ref.units.all td.spr{width:2.8rem;padding:1px 2px}.units:not(.all) th::after{content:none}.units:not(.all) th[aria-sort=ascending]::after{content:" ↑"}.units:not(.all) th[aria-sort=descending]::after{content:" ↓"}
 .ref tr.u:has(.st) td.spr{background:var(--box);vertical-align:middle}
-.len{font:600 .85em var(--ui);color:var(--link);cursor:help}
+.ref.units.wpns td:first-child{min-width:8rem}.ref.units.wpns tr:not(.u) td:nth-child(2){min-width:0;white-space:nowrap}.ref.units.wpns td{vertical-align:top}.ref.units.wpns tr:target td{background:var(--box)}

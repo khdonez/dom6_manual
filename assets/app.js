@@ -22,8 +22,10 @@
     let k = a.getAttribute('href') || '';
     if (k[0] === '#') k = here + k;
     const d = PV.get(k); if (!d) return;
+    let text = cut(d[5] || d[3], 340);
+    if (a.dataset.len) text = text.replace(/\blength \d+/, `$& (${a.dataset.len} for this unit)`);  // big units reach further
     pv.innerHTML = (a.dataset.k ? `<p class="k">${esc(a.textContent)}: ${esc(a.dataset.k)}</p>` : '')
-      + `<b>${esc(d[0])}</b><small>${esc(d[1])}</small><div>${esc(cut(d[5] || d[3], 340))}</div>`;
+      + `<b>${esc(d[0])}</b><small>${esc(d[1])}</small><div>${esc(text)}</div>`;
     pv.hidden = false;
     const r = a.getBoundingClientRect(), h = pv.offsetHeight;
     pv.style.left = Math.max(8, Math.min(r.left, innerWidth - pv.offsetWidth - 8)) + scrollX + 'px';

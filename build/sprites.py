@@ -28,6 +28,7 @@ RES = dict(HP=0, Prot=383, MR=384, Mor=385, Str=386, Att=387, Def=388, Prec=389,
 MISC = dict(Gold=160, Res=161)
 STATS = {"MR": "mr", "Mor": "mor", "Str": "str", "Att": "att", "Prec": "prec", "HP": "hp"}
 ROSTERS = [a + b for a in ("fort", "nonfort", "coast") for b in ("_leader_types_by_nation", "_troop_types_by_nation")]
+PICK = {"Nazca, Kingdom of the Sun|Bearer": "3586"}  # same stats as 3585, but only 3586 has the printed MS and CR +5
 num = lambda x: int(x or 0)
 
 
@@ -140,6 +141,9 @@ def main(cache):
             for r in t["rows"]:
                 for u in r["units"]:
                     found[f"{u['name']}|{u['stats']}"] = U.match(u["name"], u["stats"])
+    for key in found:
+        if (i := PICK.get("|".join(key.split("|")[:2]))):
+            found[key] = [i], found[key][1]
     ids = sorted({i for v, _ in found.values() for i in v}, key=int)
     file = lambda i: f"{int(i):04d}_1.png"
     fetch([f"images/sprites/{file(i)}" for i in ids], cache)

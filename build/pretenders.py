@@ -34,7 +34,7 @@ VALUES = dict(fear="Fear {}", awe="Awe {:+d}", animalawe="Animal Awe {:+d}", col
 
 def special(U, u):
     """What matters for a god and Calc.abilities leaves out."""
-    out = [f"Size {num(u['size'])}"] + [t for k, t in FLAGS.items() if num(u.get(k))] + [t.format(num(u[k])) for k, t in VALUES.items() if num(u.get(k))]
+    out = [t for k, t in FLAGS.items() if num(u.get(k))] + [t.format(num(u[k])) for k, t in VALUES.items() if num(u.get(k))]
     if num(u["magicboostALL"]):
         out.append(f"All magic paths {num(u['magicboostALL']):+d}")
     out += [f"{dict(zip(PATHS, 'Fire Air Water Earth Astral Death Nature Glamour Blood'.split()))[p]} magic {num(u['magicboost' + p]):+d}" for p in PATHS if num(u.get("magicboost" + p))]

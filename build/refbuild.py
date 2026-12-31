@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 import config
 import refconfig as RC
 import updates
-from weapons import Lengths
+from weapons import Weapons
 
 esc = html.escape
 SPRITES = json.loads((Path(__file__).parent / "sprites.json").read_text("utf-8"))  # made by sprites.py
@@ -31,7 +31,7 @@ class Ref:
         self.entries, self.secs, self.files = [], [], []     # spells+items, sections, (file, title)
         self.used = defaultdict(set)
         self.unknown = Counter()
-        self.lengths = Lengths()
+        self.weapons = Weapons()
         self.prepare()
         self.check_index(printed_index)
 
@@ -198,9 +198,10 @@ class Ref:
         if [k for k, _ in kv] != STATS:
             self.B.fail(f"stats of a summoned creature not understood: {s}")
         cells = "".join(f'<span class="{"e" if k == "Enc" else "h"}{self.heat(k, v)}" data-l="{k}"><small class="xref">{k}</small>{esc(v)}</span>' for k, v in kv)
+        cells = f'<span class="xref"><small>Size</small>{self.weapons.size(unit)}</span>' + cells
         rest = [", ".join(self.key(p, nation) for p in parts[len(STATS):])] if parts[len(STATS):] else []
         if wpn:
-            rest.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.lengths.html(wpn, unit, esc)}</span>')
+            rest.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.weapons.html(wpn, unit, esc, self.B.slug)}</span>')
         elif sep:
             rest.append('<span data-l="Wpn"></span>')
         return f'<div class="st">{cells}</div>' + " <i>·</i> ".join(rest + (mount or []))
@@ -245,8 +246,13 @@ class Ref:
         near = min(rank, key=lambda x: abs(x - int(v)))  # a mount can have a value no unit has
         return min(6, int(rank[near] * 7))
 
-    def cells(self, r, magic):
+    def unit_id(self, r, n):
+        """The Inspector's number of a unit."""
+        return r["raw"]["id"] if "raw" in r else SPRITES["|".join([n["title"], *r["cells"][:2], r["units"][0]["stats"]])][0]
+
+    def cells(self, r, n, magic):
         out = [f'<td class="n" data-l="{k}">{esc(v)}</td>' if v else "<td></td>" for k, v in zip(COSTS, r["cost"])]
+        out.append(f'<td class="n xref">{self.weapons.size(self.unit_id(r, n))}</td>')  # xref: not in the manual
         out += [f'<td class="{"e" if k == "Enc" else "h"}{self.heat(k, v)}" data-l="{k}">{v}</td>' for k, v in r["stats"]]
         if magic:
             out.append(f'<td data-l="Mag">{self.path(r["magic"])}</td>' if r["magic"] is not None else "<td></td>")
@@ -254,7 +260,7 @@ class Ref:
 
     def unit_head(self, first, magic):
         full = {a: m for a, m, _ in LEGEND}
-        return ('<thead class="xref"><tr>' + first + "".join(f'<th class="n" title="{full[k]}">{icon(k)}<br>{k}</th>' for k in COSTS + STATS)
+        return ('<thead class="xref"><tr>' + first + "".join(f'<th class="n" title="{full[k]}">{icon(k) + "<br>" if k != "Size" else ""}{k}</th>' for k in COSTS + ["Size"] + STATS)
                 + ('<th title="Magic paths">Magic</th>' if magic else "") + "</tr></thead>")
 
     def unit_table(self, t, n, mounts):
@@ -262,16 +268,16 @@ class Ref:
         out = ['<div class="tw heat"><table class="ref units">', self.unit_head('<th class="no"></th><th>Name</th>', magic), "<tbody>"]
         for r in t["rows"]:
             key = "|".join([n["title"], *r["cells"][:2], r["units"][0]["stats"]])
-            out.append(f'<tr id="{r["id"]}"><td class="spr" rowspan="2">{self.sprite(key)}</td><td><b>{esc(r["cells"][0], False)}</b></td>{self.cells(r, magic)}</tr>')
+            out.append(f'<tr id="{r["id"]}"><td class="spr" rowspan="2">{self.sprite(key)}</td><td><b>{esc(r["cells"][0], False)}</b></td>{self.cells(r, n, magic)}</tr>')
             d = [esc(r["note"], False)] if r["note"] else []
             if r.get("where"):
                 d.append(r["where"])
             if r["abilities"]:
                 d.append(", ".join(self.key(p, n, mounts) for p in r["abilities"]))
             if r["weapons"]:
-                d.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.lengths.html(r["weapons"], r["raw"]["id"] if "raw" in r else SPRITES[key][0], esc)}</span>')
+                d.append(f'<span data-l="Wpn"><b class="xref">Weapons:</b> {self.weapons.html(r["weapons"], self.unit_id(r, n), esc, self.B.slug)}</span>')
             d += [self.key(p, n, mounts) for p in r["mount"]]
-            out.append(f'<tr class="u"><td colspan="{1 + len(COSTS) + len(STATS) + magic}"><div>{" <i>·</i> ".join(d)}</div></td></tr>')
+            out.append(f'<tr class="u"><td colspan="{2 + len(COSTS) + len(STATS) + magic}"><div>{" <i>·</i> ".join(d)}</div></td></tr>')
         return "".join(out) + "</tbody></table></div>"
 
     def scale(self):
@@ -341,10 +347,10 @@ class Ref:
                 for r in t["rows"]:
                     x = " ".join([r["cells"][0], n["title"], r["note"], ", ".join(r["abilities"] + [r["weapons"]] + r["mount"])]).lower()
                     rows.append(f'<tr data-a="{n["age"]}" data-t="{"c" if cmd else "u"}" data-x="{esc(x)}"><td class="spr">{self.sprite("|".join([n["title"], *r["cells"][:2], r["units"][0]["stats"]]), 40)}</td><td><a href="{n["file"]}#{r["id"]}">{esc(r["cells"][0], False)}</a></td>'
-                                f'<td><a href="{n["file"]}">{esc(n["name"], False)}</a></td><td>{("Any", "EA", "MA", "LA")[n["age"]]}</td><td>{"Cmdr" if cmd else "Unit"}</td>{self.cells(r, True)}</tr>')
+                                f'<td><a href="{n["file"]}">{esc(n["name"], False)}</a></td><td>{("Any", "EA", "MA", "LA")[n["age"]]}</td><td>{"Cmdr" if cmd else "Unit"}</td>{self.cells(r, n, True)}</tr>')
         opt = lambda xs: "".join(f'<option value="{v}">{k}</option>' for v, k in xs)
         write(s["file"], s["title"], self.B.heading(s, src=False)
-              + '<p>Every recruitable commander and unit in the manual, plus the <a href="independents.html">independent units</a>, which it leaves out. Click a column to sort. Costs and stats of the nations’ units are the manual’s; patches may have changed some.</p>'
+              + '<p>Every recruitable commander and unit in the manual, plus the <a href="independents.html">independent units</a>, which it leaves out. Click a column to sort. Costs and stats of the nations’ units are the manual’s; patches may have changed some. Sizes are from the community <a href="https://github.com/larzm42/dom6inspector">Dom6 Inspector</a>, as the manual doesn’t list them.</p>'
               + '<div class="filters"><input id="uf" type="search" placeholder="Unit, nation, ability or weapon" aria-label="Filter units" autocomplete="off">'
               + f'<select id="ua" aria-label="Age">{opt([("", "All ages")] + list(AGES.items()))}</select>'
               + f'<select id="ut" aria-label="Type">{opt([("", "Commanders and units"), ("c", "Commanders"), ("u", "Units")])}</select><span id="uc" role="status">{len(rows)} shown</span></div>'
@@ -368,20 +374,20 @@ class Ref:
         for g in GODS["pretenders"]:
             i, mine = self.uid(f, self.B.slug(g["name"])), [n for n in order if n in g["nations"]]
             SPRITES[f"pretender|{g['id']}"] = g["sprite"]
-            cells = f'<td class="n">{"" if g["cost"] is None else g["cost"]}</td><td class="n">{g["dom"]}</td><td class="n">{g["path"]}</td>' + "".join(
+            cells = f'<td class="n">{"" if g["cost"] is None else g["cost"]}</td><td class="n">{g["dom"]}</td><td class="n">{g["path"]}</td><td class="n">{self.weapons.size(g["id"])}</td>' + "".join(
                 f'<td class="{"e" if k == "Enc" else "h"}{self.heat(k, g["stats"][k])}" data-l="{k}">{g["stats"][k]}</td>' for k in STATS)
             d = ["; ".join(x[0].upper() + x[1:] for x in g["notes"])] if g["notes"] else []
             d.append(", ".join(self.key(p) for p in g["abilities"]))
             if g["weapons"]:
-                d.append(f'<b>Weapons:</b> {self.lengths.html(g["weapons"], g["id"], esc)}')
+                d.append(f'<b>Weapons:</b> {self.weapons.html(g["weapons"], g["id"], esc, self.B.slug)}')
             links = ", ".join(f'<a href="{nations[n][2]}">{esc(nations[n][0], False)}</a> {short[nations[n][1]]}' + (f' (−{g["cheap"][n]} points)' if n in g["cheap"] else "") for n in mine)
             who = f"{len(mine)} nations" if len(mine) > 1 else "1 nation"
             who = f"<details><summary>{who}</summary>{links}</details>" if len(mine) > 4 else f"<b>Nations:</b> {links}"
             x = " ".join([g["name"], *g["notes"], ", ".join(g["abilities"]), g["weapons"]]).lower()
             rows.append(f'<tr id="{i}" data-a="{" ".join(str(a) for a in sorted({nations[n][1] for n in mine}))}" data-t="{" ".join(mine)}" data-x="{esc(x)}"><td class="spr" rowspan="2">{self.sprite(f"pretender|{g['id']}")}</td>'
                         f'<td><b>{esc(g["name"], False)}</b></td>{cells}<td data-l="Mag">{self.path(g["magic"])}</td></tr>'
-                        f'<tr class="u"><td colspan="{5 + len(STATS)}"><div>{" <i>·</i> ".join(d)}<br>{who}</div></td></tr>')
-            self.god_rows.append([g["name"], "Pretender", f"{f}#{i}", (f"Cost {g['cost']} points, " if g["cost"] is not None else "") + f"Dominion {g['dom']}, new path {g['path']} points" + (f", Mag: {g['magic']}" if g["magic"] else "") + ", " + ", ".join(
+                        f'<tr class="u"><td colspan="{6 + len(STATS)}"><div>{" <i>·</i> ".join(d)}<br>{who}</div></td></tr>')
+            self.god_rows.append([g["name"], "Pretender", f"{f}#{i}", (f"Cost {g['cost']} points, " if g["cost"] is not None else "") + f"Dominion {g['dom']}, new path {g['path']} points, Size {self.weapons.size(g['id'])}" + (f", Mag: {g['magic']}" if g["magic"] else "") + ", " + ", ".join(
                 [f"{k} {v}" for k, v in g["stats"].items()] + g["abilities"]) + (f", Wpn: {g['weapons']}" if g["weapons"] else ""), 2])
         ages = "".join(f'<option value="{a}">{name}</option>' for a, name in AGES.items())
         pick = "".join(f'<optgroup label="{name}">' + "".join(f'<option value="{i}">{esc(nations[i][0])} ({short[a]})</option>' for i in order if nations[i][1] == a) + "</optgroup>" for a, name in AGES.items())
@@ -392,8 +398,13 @@ class Ref:
               + '<div class="filters"><input id="uf" type="search" placeholder="Pretender, ability or weapon" aria-label="Filter pretenders" autocomplete="off">'
               + f'<select id="ua" aria-label="Age"><option value="">All ages</option>{ages}</select><select id="ut" aria-label="Nation"><option value="">All nations</option>{pick}</select>'
               + f'<span id="uc" role="status">{len(rows)} shown</span></div>' + self.scale()
-              + '<div class="tw heat"><table class="ref units" id="all"><thead><tr><th class="no"></th><th>Name</th><th class="n" title="Design points for the chassis, where known">Cost</th><th class="n" title="Starting dominion strength">Dom</th><th class="n" title="Design points for a new magic path">Path</th>'
+              + '<div class="tw heat"><table class="ref units" id="all"><thead><tr><th class="no"></th><th>Name</th><th class="n" title="Design points for the chassis, where known">Cost</th><th class="n" title="Starting dominion strength">Dom</th><th class="n" title="Design points for a new magic path">Path</th><th class="n" title="' + full["Size"] + '">Size</th>'
               + "".join(f'<th class="n" title="{full[k]}">{icon(k)}<br>{k}</th>' for k in STATS) + '<th title="Starting magic paths">Magic</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+    def weapons_page(self, write):
+        s = self.sec("Weapons", 1, "weapons.html", 243)
+        body, self.weapon_rows = self.weapons.page(esc)
+        write(s["file"], s["title"], self.B.heading(s, src=False) + body)
 
     # ------------------------------------------------------------ tables
     def spell_table(self, t, L):
@@ -608,6 +619,8 @@ class Ref:
             text = {"launch-options.html": self.launch_text if s["level"] == 1 else ""}.get(s["file"], "")
             if s["file"] == "compare-units.html":
                 text = "Every recruitable commander and unit of all nations, and the independents, in one sortable table."
+            if s["file"] == "weapons.html":
+                text = "Damage, attack, defence, length, range and effects of every weapon used by a unit, in one sortable table. Not in the manual."
             if s["file"] == "pretenders.html":
                 text = "Every pretender chassis in one sortable table: dominion strength, new path cost, magic, stats and which nations can pick it. Not in the manual."
             if s["file"] == self.indep["file"] and s["level"] == 1:
@@ -629,23 +642,23 @@ class Ref:
         for n in self.nations:
             for r, ts in n["units"]:
                 rows.append([r["cells"][0], f"{n['name']} ({AGES[n['age']]}) › {ts['title']}", f"{n['file']}#{r['id']}",
-                             ". ".join([r["cells"][1]] * bool(r["cells"][1]) + [u["stats"] for u in r["units"]]), 2])
+                             ". ".join([r["cells"][1]] * bool(r["cells"][1]) + [f"Size {self.weapons.size(self.unit_id(r, n))}"] + [u["stats"] for u in r["units"]]), 2])
         names = {t["nr"]: t["name"] for t in INDEP["types"]}
         for t in self.indep["tables"]:
             for r in t["rows"]:
                 u = r["raw"]
                 text = [", ".join(f"{k} {v}" for k, v in zip(COSTS, r["cost"]) if v)] * bool(r["cost"][0])
-                text.append(", ".join([f"{k} {v}" for k, v in r["stats"]] + r["abilities"] + ([f"Mag: {r['magic']}"] if r["magic"] else []) + [f"Wpn: {r['weapons']}"] + r["mount"]))
+                text.append(", ".join([f"Size {self.weapons.size(u['id'])}"] + [f"{k} {v}" for k, v in r["stats"]] + r["abilities"] + ([f"Mag: {r['magic']}"] if r["magic"] else []) + [f"Wpn: {r['weapons']}"] + r["mount"]))
                 if "types" in u:
                     text.append("Population: " + ("; ".join(names[i] for i in u["types"]) if len(u["types"]) < 7 else f"{len(u['types'])} types"))
                 rows.append([r["cells"][0], f"Independent › {t['title']}", f"{self.indep['file']}#{r['id']}", ". ".join(text), 2])
-        return rows + self.god_rows
+        return rows + self.god_rows + self.weapon_rows
 
 
 KIND = {"Battlefield Spells": "Battle spell", "Summoning Rituals": "Summoning ritual", "Global Enchantments": "Global enchantment", "Other Rituals": "Ritual"}
 COSTS = ["Gold", "Res", "Rec"]
 STATS = ["HP", "Prot", "MR", "Mor", "Str", "Att", "Def", "Prec", "Enc", "CS", "MM"]
-LEGEND = [("Gold", "Gold cost", RC.U + "recruitment-costs"), ("HP", "Hit points", RC.U + "hit-points"), ("Prot", "Protection", RC.U + "protection"), ("MR", "Magic resistance", RC.U + "magic-resistance"),
+LEGEND = [("Gold", "Gold cost", RC.U + "recruitment-costs"), ("Size", "Size, from the Dom6 Inspector, not the manual", RC.U + "size"), ("HP", "Hit points", RC.U + "hit-points"), ("Prot", "Protection", RC.U + "protection"), ("MR", "Magic resistance", RC.U + "magic-resistance"),
           ("Mor", "Morale", RC.U + "basic-attributes-morale"), ("Str", "Strength", RC.U + "strength"), ("Att", "Attack", RC.U + "attack"),
           ("Def", "Defence", RC.U + "defense"), ("Prec", "Precision", RC.U + "precision"), ("Enc", "Encumbrance", RC.U + "encumbrance"),
           ("CS", "Combat speed", RC.U + "combat-speed"), ("MM", "Map move", RC.U + "map-move"), ("Res", "Resource cost", RC.U + "recruitment-costs"),
