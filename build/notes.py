@@ -42,6 +42,9 @@ NOTES = {
                                         ["Next to a river", "+0.2% more"], ["Next to mountains", "−0.1% more"]])
         + "<p>Each province size has an ideal population: 5,000 for small, 10,000 standard, 15,000 large and 25,000 for a capital. "
         "Growth drops 0.2% for every extra half of that amount above it, and rises the same way below it.</p>", "province-attributes"),
+    "Melee combat/Repel": (
+        "<p><b>The repel penalty stacks.</b> It is the same counter as harassment: each successful repel adds 1, and so does each incoming strike. "
+        "Each point gives −1 to both defence and later repel rolls, and the counter shrinks over time. The manual gives −2 for repelling instead.</p>", "repel"),
     "Horror Marking": (
         "<p><b>Horror marks</b> fade by 10% per turn (rounded up) while the unit is dead, but one always remains. Mindless units can’t be marked.</p>", "horror-mark"),
     "Orders/Blood Hunt": (

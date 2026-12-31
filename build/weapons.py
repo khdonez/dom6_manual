@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Weapon lengths. Run once, or after a game update; build.py only reads weapons.json.
 
-The manual gives lengths only for magic items. These come from the community Dom6 Inspector, by the rules its unit pages use:
+The manual gives lengths only for magic items. These come from the community Dom6 Inspector, by the rules its unit pages use,
+except that the +1 needs a length of 1 or more, as the game's own help text says:
 a weapon with a range can't be used in melee, so has no length; units of size 6+ get +1, except with intrinsic weapons; never below 0.
 """
 import json
@@ -56,7 +57,7 @@ class Lengths:
 
     def on(self, w, unit):
         """Length of weapon w in the hands of a unit."""
-        return max(w[0] + (unit in self.giants and not w[1]), 0)
+        return max(w[0] + (unit in self.giants and w[0] >= 1 and not w[1]), 0)
 
     def html(self, weapons, unit, esc):
         """A unit's weapons, each melee weapon followed by its length."""
@@ -87,7 +88,7 @@ class Lengths:
                            + rows(least) + "</tbody></table></div>")
         star = "<p>* can’t be used to repel.</p>" if any(k[3] for k in self.used) else ""
         return ('<aside class="wiki" id="weapon-length"><h5>Weapon length <a href="https://github.com/larzm42/dom6inspector">from the Dom6 Inspector, not the manual</a></h5>'
-                "<p>The most common melee weapons. Units of size 6 or more get +1, except with intrinsic weapons. "
+                "<p>The most common melee weapons. Units of size 6 or more get +1 with weapons of length 1 or more, except intrinsic ones. "
                 "The small number after each weapon on the unit pages is its length, with that +1 included. "
                 'Missile weapons have none, as they can’t be used in melee. Magic weapons have a Len column in <a href="magic-items.html">Magic Items</a>.</p>'
                 + t(12) + star + "<details><summary>Every melee weapon used by a unit on this site</summary>" + t(1) + "</details></aside>",
