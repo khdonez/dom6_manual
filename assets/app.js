@@ -79,14 +79,15 @@
   });
   const uf = $('#uf');
   if (uf) {
-    const all = [...$('#all').tBodies[0].rows], ua = $('#ua'), ut = $('#ut');
+    const all = [...$('#all').tBodies[0].rows].filter(r => !r.matches('.u')), ua = $('#ua'), ut = $('#ut');
     const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9+-]+/g, ' ');
-    all.forEach(r => r.x = ' ' + plain(r.dataset.x));
+    const has = (list, s) => !s.value || list.split(' ').includes(s.value);
+    all.forEach(r => { r.x = ' ' + plain(r.dataset.x); r.more = r.nextElementSibling?.matches('.u') ? r.nextElementSibling : null; });
     const filter = () => {
       const w = plain(uf.value).split(' ').filter(Boolean); let n = 0;
       for (const r of all) {
-        const ok = (!ua.value || r.dataset.a === '0' || r.dataset.a === ua.value) && (!ut.value || r.dataset.t === ut.value) && w.every(t => r.x.includes(' ' + t));
-        r.hidden = !ok; n += ok;
+        const ok = (r.dataset.a === '0' || has(r.dataset.a, ua)) && has(r.dataset.t, ut) && w.every(t => r.x.includes(' ' + t));
+        r.hidden = !ok; if (r.more) r.more.hidden = !ok; n += ok;
       }
       $('#uc').textContent = n + ' shown';
     };

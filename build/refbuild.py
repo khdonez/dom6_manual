@@ -14,6 +14,7 @@ from weapons import Lengths
 esc = html.escape
 SPRITES = json.loads((Path(__file__).parent / "sprites.json").read_text("utf-8"))  # made by sprites.py
 INDEP = json.loads((Path(__file__).parent / "independents.json").read_text("utf-8"))  # made by independents.py
+GODS = json.loads((Path(__file__).parent / "pretenders.json").read_text("utf-8"))  # made by pretenders.py
 AGES = {1: "Early Age", 2: "Middle Age", 3: "Late Age"}
 SPELLS = ("Battlefield Spells", "Summoning Rituals", "Global Enchantments", "Other Rituals")
 KEYS = [(re.compile(p.replace("{n}", r"[+\-]?\d+%?(?:/\d+)?") + r"\s*"), full, url) for p, full, url in RC.KEYS]
@@ -350,6 +351,50 @@ class Ref:
               + self.scale() + '<div class="tw heat"><table class="ref units all" id="all">'
               + self.unit_head('<th class="no"></th><th>Name</th><th>Nation</th><th>Age</th><th>Type</th>', True) + "<tbody>" + "".join(rows) + "</tbody></table></div>")
 
+    def pretenders_page(self, write):
+        from sprites import norm
+        f = "pretenders.html"
+        s = self.sec("Compare Pretenders", 1, f, 243)
+        ours = {(norm(n["name"]), n["age"]): n for n in self.nations}
+        nations = {}  # Inspector's number -> name, age, page
+        for i, (key, age, name) in GODS["nations"].items():
+            n = ours.pop((key, age), None)
+            nations[i] = (n["name"], age, n["file"]) if n else (name, age, updates.W + "#new-zemaitia" if name == "Zemaitia" else self.B.fail(f"pretenders of unknown nation {name}, age {age}"))
+        if ours:
+            self.B.fail(f"nations without pretenders: {list(ours)}")
+        order = sorted(nations, key=lambda i: (nations[i][1], unicodedata.normalize("NFKD", nations[i][0])))
+        full, short = {a: m for a, m, _ in LEGEND}, ("", "EA", "MA", "LA")
+        rows, self.god_rows = [], []
+        for g in GODS["pretenders"]:
+            i, mine = self.uid(f, self.B.slug(g["name"])), [n for n in order if n in g["nations"]]
+            SPRITES[f"pretender|{g['id']}"] = g["sprite"]
+            cells = f'<td class="n">{"" if g["cost"] is None else g["cost"]}</td><td class="n">{g["dom"]}</td><td class="n">{g["path"]}</td>' + "".join(
+                f'<td class="{"e" if k == "Enc" else "h"}{self.heat(k, g["stats"][k])}" data-l="{k}">{g["stats"][k]}</td>' for k in STATS)
+            d = ["; ".join(x[0].upper() + x[1:] for x in g["notes"])] if g["notes"] else []
+            d.append(", ".join(self.key(p) for p in g["abilities"]))
+            if g["weapons"]:
+                d.append(f'<b>Weapons:</b> {self.lengths.html(g["weapons"], g["id"], esc)}')
+            links = ", ".join(f'<a href="{nations[n][2]}">{esc(nations[n][0], False)}</a> {short[nations[n][1]]}' + (f' (−{g["cheap"][n]} points)' if n in g["cheap"] else "") for n in mine)
+            who = f"{len(mine)} nations" if len(mine) > 1 else "1 nation"
+            who = f"<details><summary>{who}</summary>{links}</details>" if len(mine) > 4 else f"<b>Nations:</b> {links}"
+            x = " ".join([g["name"], *g["notes"], ", ".join(g["abilities"]), g["weapons"]]).lower()
+            rows.append(f'<tr id="{i}" data-a="{" ".join(str(a) for a in sorted({nations[n][1] for n in mine}))}" data-t="{" ".join(mine)}" data-x="{esc(x)}"><td class="spr" rowspan="2">{self.sprite(f"pretender|{g['id']}")}</td>'
+                        f'<td><b>{esc(g["name"], False)}</b></td>{cells}<td data-l="Mag">{self.path(g["magic"])}</td></tr>'
+                        f'<tr class="u"><td colspan="{5 + len(STATS)}"><div>{" <i>·</i> ".join(d)}<br>{who}</div></td></tr>')
+            self.god_rows.append([g["name"], "Pretender", f"{f}#{i}", (f"Cost {g['cost']} points, " if g["cost"] is not None else "") + f"Dominion {g['dom']}, new path {g['path']} points" + (f", Mag: {g['magic']}" if g["magic"] else "") + ", " + ", ".join(
+                [f"{k} {v}" for k, v in g["stats"].items()] + g["abilities"]) + (f", Wpn: {g['weapons']}" if g["weapons"] else ""), 2])
+        ages = "".join(f'<option value="{a}">{name}</option>' for a, name in AGES.items())
+        pick = "".join(f'<optgroup label="{name}">' + "".join(f'<option value="{i}">{esc(nations[i][0])} ({short[a]})</option>' for i in order if nations[i][1] == a) + "</optgroup>" for a, name in AGES.items())
+        write(f, s["title"], self.B.heading(s, src=False)
+              + '<p>Every pretender chassis and the nations that can pick it. Click a column to sort. The rules are in <a href="the-pretender.html">The Pretender</a>.</p>'
+              + '<p class="note">Not from the manual: from the community <a href="https://github.com/larzm42/dom6inspector">Dom6 Inspector</a>, read 2026-12-30, when its unit data was for patch 6.37. Cost is in design points and only shown where the data has a fixed one; the game works out the rest, so check those there. '
+              + '“−20 points” marks nations that get it cheaper. Stats are before bonuses from magic levels, and map move and protection are worked out, so they can be slightly off.</p>'
+              + '<div class="filters"><input id="uf" type="search" placeholder="Pretender, ability or weapon" aria-label="Filter pretenders" autocomplete="off">'
+              + f'<select id="ua" aria-label="Age"><option value="">All ages</option>{ages}</select><select id="ut" aria-label="Nation"><option value="">All nations</option>{pick}</select>'
+              + f'<span id="uc" role="status">{len(rows)} shown</span></div>' + self.scale()
+              + '<div class="tw heat"><table class="ref units" id="all"><thead><tr><th class="no"></th><th>Name</th><th class="n" title="Design points for the chassis, where known">Cost</th><th class="n" title="Starting dominion strength">Dom</th><th class="n" title="Design points for a new magic path">Path</th>'
+              + "".join(f'<th class="n" title="{full[k]}">{icon(k)}<br>{k}</th>' for k in STATS) + '<th title="Starting magic paths">Magic</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
     # ------------------------------------------------------------ tables
     def spell_table(self, t, L):
         cols, nation = t["cols"], t.get("nation")
@@ -563,6 +608,8 @@ class Ref:
             text = {"launch-options.html": self.launch_text if s["level"] == 1 else ""}.get(s["file"], "")
             if s["file"] == "compare-units.html":
                 text = "Every recruitable commander and unit of all nations, and the independents, in one sortable table."
+            if s["file"] == "pretenders.html":
+                text = "Every pretender chassis in one sortable table: dominion strength, new path cost, magic, stats and which nations can pick it. Not in the manual."
             if s["file"] == self.indep["file"] and s["level"] == 1:
                 text = self.indep["text"]
             if s["level"] == 1 and not text:
@@ -592,7 +639,7 @@ class Ref:
                 if "types" in u:
                     text.append("Population: " + ("; ".join(names[i] for i in u["types"]) if len(u["types"]) < 7 else f"{len(u['types'])} types"))
                 rows.append([r["cells"][0], f"Independent › {t['title']}", f"{self.indep['file']}#{r['id']}", ". ".join(text), 2])
-        return rows
+        return rows + self.god_rows
 
 
 KIND = {"Battlefield Spells": "Battle spell", "Summoning Rituals": "Summoning ritual", "Global Enchantments": "Global enchantment", "Other Rituals": "Ritual"}

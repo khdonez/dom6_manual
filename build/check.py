@@ -97,7 +97,7 @@ def main():
                 errs.append(f"{name}: missing anchor {r}")
     with ProcessPoolExecutor(6) as ex:
         src = words("".join(ex.map(pdf_text, [PAGES[i:i + 16] for i in range(0, len(PAGES), 16)])))
-    got = words(" ".join("".join(p.text) for f, p in pages.items() if f not in ("index.html", "terms.html", "nations.html", "compare-units.html", "independents.html", "whats-new.html")))
+    got = words(" ".join("".join(p.text) for f, p in pages.items() if f not in ("index.html", "terms.html", "nations.html", "compare-units.html", "independents.html", "pretenders.html", "whats-new.html")))
     for i in PAGES:
         src[str(i)] -= 1  # printed page numbers
     print(f"{n} links checked, {len(pages)} pages, {sum(src.values())} words in PDF")

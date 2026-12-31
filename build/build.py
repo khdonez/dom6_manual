@@ -415,7 +415,7 @@ def nav(chapters, secs, current, ref):
         out.append(f'<details{op}><summary>{esc(c["title"])}</summary><ul><li><a href="{c["file"]}">Start of chapter</a></li>')
         out += [f'<li class="l2"><a href="{s["url"]}">{esc(s["title"])}</a></li>' for s in subs]
         out.append("</ul></details>")
-    out.append('<p class="navh">Nations</p><a class="solo" href="nations.html">Nation index</a><a class="solo" href="independents.html">Independent units</a><a class="solo" href="compare-units.html">Compare all units</a>')
+    out.append('<p class="navh">Nations</p><a class="solo" href="nations.html">Nation index</a><a class="solo" href="independents.html">Independent units</a><a class="solo" href="compare-units.html">Compare all units</a><a class="solo" href="pretenders.html">Compare pretenders</a>')
     for a, name in AGES.items():
         ns = [n for n in ref.nations if n["age"] == a]
         out.append(f'<details{" open" if any(n["file"] == current for n in ns) else ""}><summary>{name}</summary><ul>')
@@ -498,6 +498,7 @@ def main():
     ref.launch_page(L, write)
     repel = find(secs, "Melee combat/Repel")
     length_html, length_text = ref.lengths.table(esc)  # needs the unit pages done first
+    ref.pretenders_page(write)  # after the table, which is about recruitable units
     if ref.lengths.unknown:
         print("weapons without a length:", ", ".join(sorted(ref.lengths.unknown)))
 
@@ -558,6 +559,7 @@ def main():
     extra += [dict(title=e["title"], url=e["url"], path=[f"{e['kind']}, {e['table']['nation']['name']}" if e["table"].get("nation") else e["kind"], e["title"]])
               for e in ref.names.values()]
     extra.append(dict(title="Independent units", url="independents.html", path=["not in the manual", "Independent units"]))
+    extra.append(dict(title="Compare pretenders", url="pretenders.html", path=["not in the manual", "Compare pretenders"]))
     extra += [dict(title=r[0], url=r[2], path=[r[1], r[0]]) for r in new_rows[1:]]
     extra += [dict(title=k, url=ref.hub(k), path=["all its ages", k]) for k, v in ref.by_nation.items() if len(v) > 1]
     for t in [dict(s, title=history(s)) for s in secs] + terms + extra:
@@ -590,6 +592,7 @@ def main():
     for a, name in AGES.items():
         home.append(f'<p class="kids"><b>{name}:</b> ' + " · ".join(f'<a href="{n["file"]}">{esc(n["name"])}</a>' for n in ref.nations if n["age"] == a) + "</p>")
     home.append('<p class="kids"><b>No nation:</b> <a href="independents.html">Independent units</a> you can recruit in conquered provinces (not in the manual)</p>')
+    home.append('<p class="kids"><b>Your god:</b> <a href="pretenders.html">Compare pretenders</a> and see which nations can pick each one (not in the manual)</p>')
     home.append('<h2>Other manuals</h2><ul class="azl">')
     home += [f'<li><a class="pdf" href="{PDF_REL}{f}">{n}</a></li>' for f, n in (
         ("dom6modman.pdf", "Modding Manual"), ("dom6eventman.pdf", "Event Modding Manual"), ("dom6mapman.pdf", "Map Making Manual"))]
