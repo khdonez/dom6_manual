@@ -21,7 +21,7 @@ Page numbers (FIRST/LAST in `build.py`, and the keys in `config.py`) follow the
 - `build/weapons.py`, `build/weapons.json`: weapon stats, for the Weapons page and the previews when you hover over a weapon; weapon lengths, also in the table under Repel; and unit sizes, for the Size column. Not from the manual: from the Dom6 Inspector (read 2026-12-30). It lists effects nobody has decoded, which the page leaves out. Run `python3 weapons.py` again after a game update
 - `build/pretenders.py`, `build/pretenders.json`: the Compare pretenders page, which is not from the manual. From the Dom6 Inspector (read 2026-12-30), which has design point costs for only some of them. Run `python3 pretenders.py` again after a game update, and after `sprites.py`
 - `build/refconfig.py`: what each table abbreviation means and links to
-- `build/notes.py`, `build/wiki_bless.json`: the "Wiki note" boxes, taken from illwiki.com on 2026-12-28
+- `build/notes.py`, `build/wiki_bless.json`: the "Wiki note" boxes, taken from illwiki.com on 2026-12-28; and the "custom calculation" boxes (`CALCS`), which are our own
 - `build/updates.py`, `build/patches.json`: the "Changed since the manual" boxes and the What's new page, from Illwinter's Steam patch notes 6.01-6.40 and the installed game's help text (read 2026-12-28)
 - `build/build.py`: blocks to HTML (overwrites the `.html` files and `assets/data.js`)
 - `assets/style.css`, `assets/app.js`: look and behavior; edit directly
