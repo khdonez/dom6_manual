@@ -2,6 +2,7 @@
 
 The manual's own text is never changed. To add a note, add an entry here:
 section name (as in config.py) -> (HTML, wiki page). Read on 2026-12-28.
+CALCS holds our own calculations, marked as such.
 """
 import json
 from pathlib import Path
@@ -62,6 +63,33 @@ NOTES = {
 }
 
 
+def deviation(dist, prec):
+    """Squares a missile can deviate, by the manual's two formulas (p. 65)."""
+    prec = prec + max(0, prec - 10)  # above 10 counts double
+    if dist <= prec / 2 - 2:
+        return "none"
+    return f"{int(dist * 1.25 / prec * 10 + .5) / 10:.1f}"
+
+
+# Our own explanations and calculations, from neither the manual nor the wiki:
+# section name -> (title, HTML)
+CALCS = {
+    "Missile combat": (
+        "Range and deviation",
+        "<p><b>Range and deviation are separate.</b> A weapon’s range is only how far it can shoot. Precision/2 – 2 is how close the target must be "
+        "for the shot not to deviate, which is far shorter: 3 squares at Precision 10. So nearly all shots within range deviate, "
+        "and by more the farther away the target is. The distance that counts is the one to the target, not the weapon’s maximum range.</p>"
+        "<p>Deviation in squares, calculated from the manual’s formulas:</p>"
+        + table(["Distance to target", "Precision 8", "Precision 10", "Precision 12 (counts as 14)"],
+                [[label] + [deviation(d, p) for p in (8, 10, 12)] for d, label in (
+                    (2, "2"), (3, "3"), (5, "5"), (10, "10"), (20, "20"), (30, "30 (Sling maximum)"), (35, "35 (Short Bow maximum)"),
+                    (40, "40 (Crossbow maximum)"), (45, "45 (Long Bow maximum)"))])
+        + "<p>We read these as roughly the outer limit, since the manual says most shots land nearer the middle of the spread. "
+        "Maximum ranges are from the <a href=\"https://github.com/larzm42/dom6inspector\">Dom6 Inspector</a>, which also shows a missile weapon’s attack bonus "
+        "as precision (Crossbow +2, Sling and Javelin −2). Adding that bonus to the unit’s Precision before using the table is our assumption. None of this was tested in the game.</p>"),
+}
+
+
 def bless_note(terms):
     """Compare the manual's bless table with the wiki's; return note + previews."""
     rows, diffs, used = [], [], set()
@@ -89,3 +117,7 @@ def bless_note(terms):
 
 def render(html, page):
     return f'<aside class="wiki"><h5>Wiki note <a href="{WIKI}{page}">illwiki.com/{page}</a></h5>{html}</aside>'
+
+
+def render_calc(title, html):
+    return f'<aside class="wiki"><h5>{title} (custom calculation, not in the manual)</h5>{html}</aside>'

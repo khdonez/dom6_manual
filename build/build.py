@@ -455,6 +455,7 @@ def main():
     for n, v in notes.NOTES.items():
         t = find(secs + terms, n)
         wiki[t.get("sec", t)["url"]].append(v)  # a note on a boxed term goes under its section
+    calcs = {find(secs, n)["url"]: v for n, v in notes.CALCS.items()}
     upd, places = {}, {"Rules that changed": [], "Spells and items that changed": [], "Nations that changed": []}
     for n, us in updates.RULES.items():
         if n == "Launch Options":
@@ -513,6 +514,8 @@ def main():
             if s["url"] in upd:
                 out.append(updates.render(upd[s["url"]]))
             out += [notes.render(*w) for w in wiki.get(s["url"], [])]
+            if s["url"] in calcs:
+                out.append(notes.render_calc(*calcs[s["url"]]))
             if s is repel:
                 out.append(length_html)
             if s["url"] in rosters:
