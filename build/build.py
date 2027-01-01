@@ -614,6 +614,7 @@ def main():
     print("updates:", ", ".join(f"{len(p)} {g.lower()}" for g, p in places.items()))
     print("bless costs that differ from the wiki:", ", ".join(d[0] for d in diffs))
     print("nations without an origins section:", ", ".join(sorted({n["name"] for n in ref.nations} - set(origins))))
+    print("spells without a description in the manual or the game:", ", ".join(sorted(ref.no_text)) or "none")
     print("abbreviations left as plain text:", ", ".join(f"{k} ({v})" for k, v in ref.unknown.most_common(25)))
     return L
 
