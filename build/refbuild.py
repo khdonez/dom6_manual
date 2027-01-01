@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 
 import config
+import gametext
 import refconfig as RC
 import updates
 from weapons import Weapons
@@ -31,6 +32,7 @@ class Ref:
         self.entries, self.secs, self.files = [], [], []     # spells+items, sections, (file, title)
         self.used = defaultdict(set)
         self.unknown = Counter()
+        self.no_text = set()
         self.weapons = Weapons()
         self.prepare()
         self.check_index(printed_index)
@@ -104,6 +106,8 @@ class Ref:
                     if e["upd"]:
                         e["text"] += updates.text(e["upd"])
                     r["entry"] = e
+                    e["game"] = {} if item else self.game_text(e)
+                    e["text"] += "".join(". " + e["game"][k].rstrip(".") for k in ("desc", "effect") if e["game"].get(k))
                     self.entries.append(e)
                     if t.get("nation"):
                         t["nation"]["magic"].append(e)
@@ -129,6 +133,16 @@ class Ref:
         s = f"{r['cells'][0]}, {r['cells'][2]}, " + (f"fatigue {fat}" if cols[3] == "Fat" else f"cost {fat}") + (", " + r["cells"][-1] if r["cells"][-1] else "")
         s += "".join(f". {u['name']}: {u['stats']}" for u in r["units"])
         return s + "".join(". " + r[k] for k in ("effect", "desc") if r[k])
+
+    def game_text(self, e):
+        """The game's own text, where the manual has none."""
+        r, k = e["row"], gametext.key(e["title"])
+        g = {x: d[k] for x, d in (("desc", gametext.DESC), ("effect", gametext.DETAILS)) if not r[x] and k in d}
+        if not r["desc"] and "desc" not in g:
+            self.no_text.add(e["title"])
+        if e["kind"] == "Battlefield Spells":
+            g["plain"] = gametext.plain(e["table"]["cols"], r["cells"], bool(r["units"]))
+        return g
 
     def check_index(self, printed):
         """The manual's own index lists every spell and item; ours must match it."""
@@ -410,7 +424,7 @@ class Ref:
     def spell_table(self, t, L):
         cols, nation = t["cols"], t.get("nation")
         n = len(cols)
-        out = ['<div class="tw"><table class="ref"><thead><tr>' + "".join(
+        out = ['<div class="tw pin"><table class="ref"><thead><tr>' + "".join(
             f'<th title="{RC.COLUMNS[c]}">{c}</th>' if c in RC.COLUMNS else f"<th>{c}</th>" for c in cols) + "</tr></thead><tbody>"]
         for r in t["rows"]:
             e = r["entry"]
@@ -434,6 +448,12 @@ class Ref:
                 L.start(e)
                 fx = f'<div class="fx">{L.link(r["effect"])}</div>' if r["effect"] else ""  # linked first: it has the rules
                 out.append(f'<tr class="d"><td></td><td colspan="{n - 1}">{L.link(r["desc"])}{fx}</td></tr>')
+            if any(e["game"].values()):
+                L.start(e)
+                g = e["game"]
+                fx = f'<div class="fx">{L.link(g["effect"])}</div>' if g.get("effect") else ""
+                pw = f'<div class="pw"><b>In plain words:</b> {esc(g["plain"], False)}</div>' if g.get("plain") else ""
+                out.append(f'<tr class="d xref"><td></td><td colspan="{n - 1}">{L.link(g.get("desc", ""))}{fx}{pw}</td></tr>')
             if e["upd"]:
                 out.append(updates.row(e["upd"], n))
         return "".join(out) + "</tbody></table></div>"
@@ -469,6 +489,8 @@ class Ref:
                     out.append(f'<p class="kids"><a href="{c["file"]}">← {esc(c["title"])}</a></p>')
                 if any(r["units"] for t in c["tables"] if t["sec"]["file"] == f for r in t["rows"]):
                     out.append(self.scale())
+                if c["title"] in gametext.NOTES:
+                    out.append(f'<p class="note xref">{gametext.NOTES[c["title"]]}</p>')
                 done = set()
                 for t in c["tables"]:
                     s = t["sec"]

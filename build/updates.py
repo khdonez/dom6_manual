@@ -98,6 +98,7 @@ MAGIC = {
     "Utterdark": [("6.27", "Has more shade attacks.")],
     "Arcane Decree": [("6.23", "Now prevents hostile globals even when there are free slots."), ("6.30", "Can completely block Astral Disruption.")],
     "Astral Disruption": [("6.30", "Arcane Decree can block it completely."), ("6.34", "Domes may protect against it.")],
+    "Dome of Arcane Warding": [(GAME, "Blocks 50% of spells from outside, including friendly ones. The game doesn’t mention the horror protection given here.")],
     "Iron Walls": [("6.31", "Lasts at least 6 months.")],
     "Enchanted Walls": [("6.31", "Lasts at least 6 months.")],
     "Gale Gate": [("6.24", "The hurricanes are harder to control.")],
