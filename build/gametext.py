@@ -4,6 +4,7 @@ The manual has no text for battle spells and summoning rituals; the game does.
 `python3 gametext.py` reads the text from the game's program file into
 gametext.json. It follows the program's own table of name, text, name, text...,
 because identical texts are stored only once and so can't be paired by position.
+Which units a battle spell affects comes from the spell records in the same file.
 """
 import json
 import re
@@ -66,12 +67,44 @@ def parse(table):
     return {"desc": desc, "details": details}
 
 
+# Who a spell can affect: bits in the spell's own record, as the game's spell screen reads them.
+FLAGS = {"friends": 1 << 22, "enemies": 1 << 18, "sacred": 1 << 15, "undead_demons": 1 << 3, "magic": 1 << 4, "breathers": 1 << 16,
+         "UndIm": 1 << 19, "DemonIm": 1 << 28, "InanimIm": 1 << 29, "MindIm": 1 << 17, "SpiIm": 1 << 2, "FlyIm": 1 << 46}
+# Morale effects and their limits, from the spell screen's wording ("Courage %d (max +1 morale bonus)").
+MORALE = {17: "courage", 4: "fear", 97: "frighten"}
+SUMMONS = {1, 21, 37, 38, 43, 68, 81, 89, 93, 137}  # summoning, and battlefield enchantments: their flags say nothing about targets
+
+
+def read_spells(path=GAME):
+    """{name: {"flags": [...], "morale": ...}} of the battle spells, from the game's spell records."""
+    size, b = 280, path.read_bytes()
+    known = {216: b"Sermon of Courage\0", 217: b"Smite Demon\0", 242: b"Fanaticism\0"}
+    bases = [m.start() - 216 * size for m in re.finditer(known[216], b)]
+    bases = [o for o in bases if all(b.startswith(n, o + i * size) for i, n in known.items())]
+    if len(bases) != 1:
+        raise SystemExit("spell records not found in the game; the format may have changed in an update")
+    out, o = {}, bases[0] + size
+    while (name := b[o:b.index(b"\0", o)].decode("utf8", "replace")) != "end":
+        if not 0 < len(name) <= 36:
+            raise SystemExit("the end of the spell records was not found in the game")
+        school, effect, mask = b[o + 36], *struct.unpack_from("<H", b, o + 46), *struct.unpack_from("<Q", b, o + 80)
+        at, o = o, o + size
+        if school > 7 or effect >= 10000:  # 255: not castable, 10000 and up: rituals
+            continue
+        fact = {"flags": [] if effect in SUMMONS else [k for k, v in FLAGS.items() if mask & v]}
+        if effect in MORALE:
+            fact["morale"] = [MORALE[effect], struct.unpack_from("<q", b, at + 56)[0]]
+        if out.setdefault(name, fact) != fact:
+            raise SystemExit(f"two versions of {name} affect different units")
+    return out
+
+
 def key(name):
     return name.replace("’", "'").lower()
 
 
 DATA = json.loads(FILE.read_text("utf-8")) if FILE.exists() else {"desc": {}, "details": {}}
-DESC, DETAILS = ({key(k): v for k, v in DATA[x].items()} for x in ("desc", "details"))
+DESC, DETAILS, SPELLS = ({key(k): v for k, v in DATA.get(x, {}).items()} for x in ("desc", "details", "spells"))
 
 # ---------------------------------------------------------------- stats in plain words
 # The Dmg column is not an amount of damage for these: it is healing, a duration, a distance or a code.
@@ -80,7 +113,17 @@ Cloud of Dreamless Slumber;Despair;Destruction;Elf Shot;Enfeeble;Fanaticism;Fasc
 Lightning Field;Maggots;Magic Duel;Meditation Sign;Mend the Dead;Mirror Image;Panic;Paralyze;Petrify;Poison Cloud;Poison Mist;Reinvigoration;Returning;Rhapsody of Life;
 Sermon of Courage;Steal Breath;Stream of Life;Sulphur Haze;Time Stop;Torpor;Tune of Dancing Death;Vortex of Returning;Weakness""".replace("\n", "").split(";")))
 GEMS = {"F": "fire gem", "A": "air gem", "W": "water gem", "E": "earth gem", "S": "astral pearl", "D": "death gem", "N": "nature gem", "G": "glamour gem", "B": "blood slave"}
-IMMUNE = {"UndIm": "undead", "InanimIm": "inanimate", "MindIm": "mindless", "SpiIm": "spirit form", "AnimIm": "animal"}
+IMMUNE = {"UndIm": "undead", "InanimIm": "inanimate", "MindIm": "mindless", "SpiIm": "spirit form", "AnimIm": "animal", "DemonIm": "demon", "FlyIm": "flying or floating"}
+
+
+def only(flags):
+    """'friendly sacred units', or nothing if the spell affects everyone."""
+    kind = ("demons" if "UndIm" in flags else "undead" if "DemonIm" in flags else "undead and demons") if "undead_demons" in flags else \
+        "magic beings" if "magic" in flags else ""
+    words = ["friendly"] * ("friends" in flags) + ["enemy"] * ("enemies" in flags) + ["sacred"] * ("sacred" in flags) + [kind] * bool(kind)
+    if not words and "breathers" not in flags:
+        return ""
+    return " ".join(words + ["units"] * (not kind)) + " that breathe air" * ("breathers" in flags)
 
 
 def plain(cols, cells, summons):
@@ -88,6 +131,9 @@ def plain(cols, cells, summons):
     v = dict(zip(cols, cells))
     name, special = key(v["Spell Name"]), [x for x in v["Special"].split(", ") if x]
     rng, aoe, noe, dmg = v["Rng"], v["AoE"], v["NoE"], v["Dmg"]
+    fact = SPELLS.get(name, {})
+    flags = set(fact.get("flags", []))
+    morale, amount = fact.get("morale", ("", 0))  # the manual's Dmg column says 0 for some of these
     out = []
     if aoe == "BF":
         out.append("Covers the whole battlefield")
@@ -97,14 +143,20 @@ def plain(cols, cells, summons):
         else:
             where = "one target" if aoe == "0" else "1 square" if aoe == "1" else f"{aoe} squares"
             out.append((f"Range {rng}, hits " if rng != "0" else "Around the caster, hits ") + where + (f", {noe} times per cast" if noe != "1" else ""))
-    hurts = dmg != "0" and name not in NOT_DAMAGE
+    if out != ["Cast on the caster"] and only(flags):
+        out.append("only affects " + only(flags))
+    if morale == "courage":
+        out.append(f"raises morale by {amount}, up to a maximum bonus of +1")
+    elif morale:
+        out.append(f"lowers morale (strength {amount}), down to a maximum penalty of {'-10' if morale == 'fear' else '-5'}")
+    hurts = dmg != "0" and name not in NOT_DAMAGE and not morale
     armor = "ignores armor" if "AN" in special else "armor protects only half as well" if "AP" in special else ""
     if hurts:
         out.append(("kills outright" if dmg == "Death" else f"{dmg} damage") + (f", {armor}" if armor and dmg != "Death" else ""))
     for k, t in (("MR", "magic resistance can stop it"), ("MR-", "magic resistance stops it easily"), ("MR+", "hard to stop with magic resistance")):
         if k in special:
             out.append(t)
-    immune = [IMMUNE[x] for x in special if x in IMMUNE]
+    immune = [t for x, t in IMMUNE.items() if (x in special or x in flags) and not ("undead_demons" in flags and x in ("UndIm", "DemonIm"))]
     if immune:
         out.append("no effect on " + (", ".join(immune[:-1]) + " or " if immune[1:] else "") + immune[-1] + " units")
     if "Anim" in special:
@@ -129,12 +181,13 @@ def plain(cols, cells, summons):
 
 NOTES = {
     "Battlefield Spells": "The manual gives only the stats of these spells. The descriptions, and the blue lines with exact effects, are from the installed game (read 2026-12-31). "
-                          "“In plain words” is our own reading of the stats. A + after a number means it grows with the caster’s level. "
+                          "“In plain words” is our own reading of the stats; which units a spell affects, and the limits on morale changes, are from the installed game and describe the spell’s main effect. A + after a number means it grows with the caster’s level. "
                           "Where the Dmg column isn’t really damage, such as healing or how long a target is stunned, that line leaves the number out.",
     "Summoning Rituals": "The manual gives only the stats of these rituals. The descriptions, and any blue lines with exact effects, are from the installed game (read 2026-12-31).",
 }
 
 if __name__ == "__main__":
     d = parse(read_table())
+    d["spells"] = read_spells()
     FILE.write_text(json.dumps(d, ensure_ascii=False, indent=0), "utf-8")
-    print(len(d["desc"]), "descriptions,", len(d["details"]), "details")
+    print(len(d["desc"]), "descriptions,", len(d["details"]), "details,", len(d["spells"]), "battle spells")

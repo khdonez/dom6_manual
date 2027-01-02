@@ -1696,5 +1696,2469 @@
 "Messenger Crows": "Patrol strength +50 patrol vs enemy units.\nDuration: 1 month + 3 months per extra gems.",
 "Earth Sense": "Patrol strength +100 vs enemy units. Able to detect invisible units as well.\nDuration: 1 month + 3 months per extra gems.",
 "Weavers of the Wood": "Patrol strength +100 vs enemy units. Able to detect invisible beings as well. Spiders will aid patrolling forces in combat.\nDuration: 1 month + 3 months per extra gems."
+},
+"spells": {
+"Blessing": {
+"flags": [
+"friends",
+"sacred"
+]
+},
+"Banishment": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Ashes to Ashes": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Purifying Water": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Pull from the Grave": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Sacred Wind": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Final Rest": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Decree of the Underworld": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Stellar Decree": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Return of the Past": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Sermon of Courage": {
+"flags": [
+"friends"
+],
+"morale": [
+"courage",
+1
+]
+},
+"Smite Demon": {
+"flags": [
+"undead_demons",
+"UndIm"
+]
+},
+"Holy Word": {
+"flags": [
+"sacred"
+]
+},
+"Holy Avenger": {
+"flags": []
+},
+"Divine Blessing": {
+"flags": [
+"friends",
+"sacred"
+]
+},
+"Smite": {
+"flags": []
+},
+"Heavenly Fire": {
+"flags": []
+},
+"Watery Death": {
+"flags": []
+},
+"Word of Stone": {
+"flags": []
+},
+"Heavenly Strike": {
+"flags": []
+},
+"Word of Power": {
+"flags": []
+},
+"Syllable of Death": {
+"flags": []
+},
+"Word of Thorns": {
+"flags": []
+},
+"Word of Bewilderment": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Claim Life": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Fanaticism": {
+"flags": [
+"friends"
+],
+"morale": [
+"courage",
+1
+]
+},
+"Divine Channeling": {
+"flags": []
+},
+"Fire Flies": {
+"flags": []
+},
+"Air Shield": {
+"flags": []
+},
+"Freezing Touch": {
+"flags": []
+},
+"Flying Shards": {
+"flags": []
+},
+"Twist Fate": {
+"flags": []
+},
+"Hand of Dust": {
+"flags": []
+},
+"Poison Touch": {
+"flags": []
+},
+"Sleep Ray": {
+"flags": [
+"UndIm",
+"DemonIm",
+"MindIm"
+]
+},
+"Bleed": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Sow Dragon Teeth": {
+"flags": []
+},
+"Rhapsody of Life": {
+"flags": [
+"InanimIm",
+"MindIm"
+]
+},
+"Rhapsody of the Dead": {
+"flags": [
+"undead_demons",
+"DemonIm",
+"MindIm"
+]
+},
+"Gift of the Sacred Swamp": {
+"flags": [
+"friends"
+]
+},
+"Awaken Tattoos": {
+"flags": [
+"friends"
+]
+},
+"Chorus Master": {
+"flags": []
+},
+"Chorus Slave": {
+"flags": []
+},
+"Celestial Chastisement": {
+"flags": [
+"magic"
+]
+},
+"End of Weakness": {
+"flags": [
+"friends",
+"undead_demons",
+"UndIm"
+]
+},
+"Teaching Sign": {
+"flags": []
+},
+"Fear-not Sign": {
+"flags": [
+"friends"
+]
+},
+"Welcome Sign": {
+"flags": []
+},
+"Earth-touching Sign": {
+"flags": [
+"undead_demons",
+"UndIm"
+]
+},
+"Meditation Sign": {
+"flags": []
+},
+"Inner Furnace": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Strange Fire": {
+"flags": []
+},
+"Unholy Command": {
+"flags": [
+"enemies",
+"undead_demons",
+"DemonIm"
+]
+},
+"Unholy Protection": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Unholy Blessing": {
+"flags": [
+"friends",
+"sacred",
+"undead_demons",
+"DemonIm"
+]
+},
+"Unholy Power": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Apostasy": {
+"flags": [
+"sacred"
+]
+},
+"Protection of the Sepulchre": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Power of the Sepulchre": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Anathema": {
+"flags": [
+"sacred"
+]
+},
+"Protection of the Shadelands": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Power of the Shadelands": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Protection of the Grave": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Power of the Grave": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Royal Power": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Royal Protection": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Power of the Reborn King": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Tune of Fear": {
+"flags": [
+"enemies",
+"MindIm"
+],
+"morale": [
+"fear",
+3
+]
+},
+"Tune of Growth": {
+"flags": [
+"enemies"
+]
+},
+"Tune of Dancing Death": {
+"flags": [
+"enemies",
+"MindIm"
+]
+},
+"Quick Roots": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Regrowth": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Mend the Dead": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Puppet Mastery": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Carrion Growth": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Sleep Vines": {
+"flags": []
+},
+"Vengeful Vines": {
+"flags": []
+},
+"Dance of the Morrigans": {
+"flags": []
+},
+"Curse of Balor": {
+"flags": []
+},
+"Holy Pyre": {
+"flags": []
+},
+"Iron Darts": {
+"flags": []
+},
+"Iron Blizzard": {
+"flags": []
+},
+"Tempering the Will": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Gift of the Moon": {
+"flags": [
+"friends"
+]
+},
+"Parting of the Soul": {
+"flags": [
+"MindIm"
+]
+},
+"Summon Valkyries": {
+"flags": []
+},
+"Break the First Soul": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Break the Second Soul": {
+"flags": []
+},
+"Break the Third Soul": {
+"flags": [
+"breathers",
+"UndIm",
+"InanimIm"
+]
+},
+"Break the Fourth Soul": {
+"flags": []
+},
+"Gift of the First Soul": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Gift of the Second Soul": {
+"flags": []
+},
+"Gift of the Third Soul": {
+"flags": [
+"breathers",
+"UndIm",
+"InanimIm"
+]
+},
+"Gift of the Fourth Soul": {
+"flags": []
+},
+"Call Ancestor": {
+"flags": []
+},
+"Wrath of the Ancestors": {
+"flags": []
+},
+"Scorching Wind": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Smokeless Flame": {
+"flags": []
+},
+"Celestial Music": {
+"flags": [
+"friends",
+"sacred",
+"magic"
+]
+},
+"Iron Marionettes": {
+"flags": [
+"friends",
+"undead_demons",
+"DemonIm"
+]
+},
+"Burning Hands": {
+"flags": []
+},
+"Fire Darts": {
+"flags": []
+},
+"Flame Bolt": {
+"flags": []
+},
+"Shocking Grasp": {
+"flags": []
+},
+"Gust of Winds": {
+"flags": []
+},
+"Slime": {
+"flags": []
+},
+"Water Strike": {
+"flags": []
+},
+"Cold Bolt": {
+"flags": []
+},
+"Geyser": {
+"flags": []
+},
+"Acid Spray": {
+"flags": []
+},
+"Star Fires": {
+"flags": []
+},
+"Arcane Bolt": {
+"flags": [
+"magic"
+]
+},
+"Vine Arrow": {
+"flags": []
+},
+"Bewitching Lights": {
+"flags": [
+"enemies",
+"MindIm"
+]
+},
+"Fire Blast": {
+"flags": []
+},
+"Flare": {
+"flags": []
+},
+"Sulphur Haze": {
+"flags": []
+},
+"Cold Blast": {
+"flags": []
+},
+"Lightning Bolt": {
+"flags": []
+},
+"Shock Wave": {
+"flags": []
+},
+"Rust Mist": {
+"flags": []
+},
+"Solar Rays": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Web": {
+"flags": []
+},
+"Ephemeral Bolt": {
+"flags": []
+},
+"Warrior Illusion": {
+"flags": []
+},
+"Fireball": {
+"flags": []
+},
+"Storm Wind": {
+"flags": []
+},
+"Rain": {
+"flags": []
+},
+"Freezing Mist": {
+"flags": []
+},
+"Acid Bolt": {
+"flags": []
+},
+"Magma Bolts": {
+"flags": []
+},
+"Magic Duel": {
+"flags": [
+"MindIm"
+]
+},
+"Healing Light": {
+"flags": [
+"UndIm",
+"InanimIm",
+"MindIm"
+]
+},
+"Shadow Bolt": {
+"flags": [
+"UndIm"
+]
+},
+"Poison Darts": {
+"flags": []
+},
+"False Fire": {
+"flags": []
+},
+"Elf Shot": {
+"flags": []
+},
+"Dance of Ephemeral Swords": {
+"flags": []
+},
+"Cloud of Dreamless Slumber": {
+"flags": [
+"UndIm",
+"InanimIm",
+"MindIm"
+]
+},
+"Fire Cloud": {
+"flags": []
+},
+"Thunder Strike": {
+"flags": []
+},
+"Acid Rain": {
+"flags": []
+},
+"Blade Wind": {
+"flags": []
+},
+"Nether Bolt": {
+"flags": []
+},
+"Bolt of Unlife": {
+"flags": [
+"UndIm",
+"MindIm"
+]
+},
+"Bane Fire Dart": {
+"flags": []
+},
+"Breath of the Dragon": {
+"flags": []
+},
+"Ephemeral Blast": {
+"flags": []
+},
+"Ghost Wolves": {
+"flags": []
+},
+"Falling Fires": {
+"flags": []
+},
+"Liquid Flames of Rhuax": {
+"flags": []
+},
+"Hidden Flame": {
+"flags": [
+"magic"
+]
+},
+"Falling Frost": {
+"flags": []
+},
+"Orb Lightning": {
+"flags": []
+},
+"Earthquake": {
+"flags": [
+"FlyIm"
+]
+},
+"Cave Collapse": {
+"flags": []
+},
+"Gifts from Heaven": {
+"flags": []
+},
+"Stellar Cascades": {
+"flags": []
+},
+"Astral Geyser": {
+"flags": [
+"MindIm"
+]
+},
+"Shadow Blast": {
+"flags": [
+"UndIm"
+]
+},
+"Poison Arrows": {
+"flags": []
+},
+"Poison Cloud": {
+"flags": []
+},
+"Illusory Army": {
+"flags": []
+},
+"Flame Eruption": {
+"flags": []
+},
+"Wrathful Skies": {
+"flags": []
+},
+"Cleansing Water": {
+"flags": [
+"undead_demons"
+]
+},
+"Magma Eruption": {
+"flags": []
+},
+"Astral Fires": {
+"flags": []
+},
+"Blast of Unlife": {
+"flags": [
+"UndIm",
+"MindIm"
+]
+},
+"Bane Fire": {
+"flags": []
+},
+"Stream of Life": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"False Horror": {
+"flags": []
+},
+"Fire Storm": {
+"flags": []
+},
+"Ice Strike": {
+"flags": []
+},
+"Acid Storm": {
+"flags": []
+},
+"Rain of Stones": {
+"flags": []
+},
+"Nether Darts": {
+"flags": []
+},
+"Cloud of Death": {
+"flags": [
+"UndIm"
+]
+},
+"Wind of Death": {
+"flags": []
+},
+"Stygian Rains": {
+"flags": [
+"InanimIm",
+"SpiIm"
+]
+},
+"Storm of Thorns": {
+"flags": []
+},
+"Poison Mist": {
+"flags": []
+},
+"Shimmering Fields": {
+"flags": []
+},
+"Wailing Winds": {
+"flags": []
+},
+"Pillar of Fire": {
+"flags": []
+},
+"Chain Lightning": {
+"flags": []
+},
+"Meteor Shower": {
+"flags": []
+},
+"Astral Tempest": {
+"flags": []
+},
+"Vortex of Unlife": {
+"flags": [
+"UndIm",
+"MindIm"
+]
+},
+"Aurora Borealis": {
+"flags": []
+},
+"Flame Storm": {
+"flags": []
+},
+"Lightning Field": {
+"flags": []
+},
+"Niefel Flames": {
+"flags": []
+},
+"Charge Body": {
+"flags": []
+},
+"Fists of Iron": {
+"flags": []
+},
+"Earth Grip": {
+"flags": [
+"FlyIm"
+]
+},
+"Hand of Death": {
+"flags": []
+},
+"Skeletal Body": {
+"flags": [
+"SpiIm"
+]
+},
+"Eagle Eyes": {
+"flags": []
+},
+"Cat Eyes": {
+"flags": []
+},
+"Personal Poison Resistance": {
+"flags": []
+},
+"Personal Barkskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Blurred Body": {
+"flags": []
+},
+"Burn": {
+"flags": []
+},
+"Resist Cold": {
+"flags": []
+},
+"Resist Fire": {
+"flags": []
+},
+"Quicken Self": {
+"flags": []
+},
+"Ice Shield": {
+"flags": []
+},
+"Gooey Water": {
+"flags": []
+},
+"Personal Mistform": {
+"flags": []
+},
+"Resist Lightning": {
+"flags": []
+},
+"Personal Stoneskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Armor of Achilles": {
+"flags": []
+},
+"Gift of Cheated Fate": {
+"flags": []
+},
+"Weakness": {
+"flags": []
+},
+"Enlarge": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Mirror Image": {
+"flags": []
+},
+"Blur": {
+"flags": [
+"friends"
+]
+},
+"Fire Resistance": {
+"flags": [
+"friends"
+]
+},
+"Immolation": {
+"flags": []
+},
+"Protective Winds": {
+"flags": [
+"friends"
+]
+},
+"Mist": {
+"flags": []
+},
+"Cold Resistance": {
+"flags": [
+"friends"
+]
+},
+"Freeze": {
+"flags": []
+},
+"Lightning Resistance": {
+"flags": [
+"friends"
+]
+},
+"Personal Ironskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Earth Meld": {
+"flags": [
+"FlyIm"
+]
+},
+"Body Ethereal": {
+"flags": []
+},
+"Gift of Cat Eyes": {
+"flags": [
+"friends"
+]
+},
+"Barkskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Animate Tree": {
+"flags": [
+"InanimIm"
+]
+},
+"Torpor": {
+"flags": [
+"UndIm",
+"InanimIm",
+"MindIm"
+]
+},
+"Mossbody": {
+"flags": [
+"SpiIm"
+]
+},
+"Displace Body": {
+"flags": []
+},
+"Group Blur": {
+"flags": [
+"friends"
+]
+},
+"Combustion": {
+"flags": []
+},
+"Lacerating Winds": {
+"flags": []
+},
+"Liquid Body": {
+"flags": [
+"SpiIm"
+]
+},
+"Quickness": {
+"flags": []
+},
+"Slow": {
+"flags": []
+},
+"Encase in Ice": {
+"flags": []
+},
+"Mistform": {
+"flags": [
+"friends"
+]
+},
+"Stoneskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Temper Flesh": {
+"flags": [
+"SpiIm"
+]
+},
+"Destruction": {
+"flags": []
+},
+"Curse of Stones": {
+"flags": [
+"enemies"
+]
+},
+"Elemental Fortitude": {
+"flags": []
+},
+"Group Barkskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Swarm": {
+"flags": []
+},
+"Stygian Skin": {
+"flags": [
+"InanimIm",
+"SpiIm"
+]
+},
+"Shrink": {
+"flags": [
+"SpiIm"
+]
+},
+"Eagle-eyed Warriors": {
+"flags": [
+"friends"
+]
+},
+"Twilight": {
+"flags": []
+},
+"Cold Resistant Warriors": {
+"flags": [
+"friends"
+]
+},
+"Incinerate": {
+"flags": []
+},
+"Solar Eclipse": {
+"flags": []
+},
+"Arrow Ward": {
+"flags": [
+"friends"
+]
+},
+"Storm": {
+"flags": []
+},
+"Gift of Formlessness": {
+"flags": [
+"SpiIm"
+]
+},
+"Winter's Chill": {
+"flags": [
+"enemies"
+]
+},
+"Fire Resistant Warriors": {
+"flags": [
+"friends"
+]
+},
+"Bone Melter": {
+"flags": [
+"SpiIm"
+]
+},
+"Group Stoneskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Lightning Resistant Warriors": {
+"flags": [
+"friends"
+]
+},
+"Maws of the Earth": {
+"flags": [
+"FlyIm"
+]
+},
+"Ironskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Shatter": {
+"flags": []
+},
+"Enfeeble": {
+"flags": []
+},
+"Invulnerability": {
+"flags": []
+},
+"Drain Life": {
+"flags": [
+"InanimIm"
+]
+},
+"Blood Poisoning": {
+"flags": []
+},
+"Cat-eyed Warriors": {
+"flags": [
+"friends"
+]
+},
+"Nightfall": {
+"flags": []
+},
+"Shadow Warriors": {
+"flags": [
+"friends"
+]
+},
+"Blindness": {
+"flags": []
+},
+"Boil": {
+"flags": []
+},
+"Blizzard": {
+"flags": []
+},
+"Frozen Heart": {
+"flags": [
+"InanimIm"
+]
+},
+"Group Ironskin": {
+"flags": [
+"SpiIm"
+]
+},
+"Iron Bane": {
+"flags": []
+},
+"Petrify": {
+"flags": [
+"SpiIm"
+]
+},
+"Rewrite Fate": {
+"flags": [
+"friends"
+]
+},
+"Control": {
+"flags": [
+"magic"
+]
+},
+"Skeletal Legion": {
+"flags": [
+"friends"
+]
+},
+"Soul Vortex": {
+"flags": []
+},
+"Darkness": {
+"flags": []
+},
+"Wooden Warriors": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Giant Warriors": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Venomous Death": {
+"flags": []
+},
+"Gift of Displacement": {
+"flags": [
+"friends"
+]
+},
+"Invisibility": {
+"flags": []
+},
+"Fay-eyed Warriors": {
+"flags": [
+"friends"
+]
+},
+"Phoenix Pyre": {
+"flags": []
+},
+"Arrow Fend": {
+"flags": [
+"friends"
+]
+},
+"Fog Warriors": {
+"flags": [
+"friends"
+]
+},
+"Prison of Sedna": {
+"flags": []
+},
+"Crawl": {
+"flags": []
+},
+"Wave Warriors": {
+"flags": [
+"SpiIm"
+]
+},
+"Marble Warriors": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Doom": {
+"flags": [
+"enemies"
+]
+},
+"Will of the Fates": {
+"flags": [
+"friends"
+]
+},
+"Bone Grinding": {
+"flags": []
+},
+"Curse of the Frog Prince": {
+"flags": [
+"enemies",
+"UndIm",
+"InanimIm",
+"MindIm",
+"SpiIm"
+]
+},
+"Creeping Doom": {
+"flags": []
+},
+"Oaken Army": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Army of Shades": {
+"flags": [
+"friends"
+]
+},
+"Conflagration": {
+"flags": []
+},
+"Flameflesh Army": {
+"flags": [
+"friends"
+]
+},
+"All-consuming Pyre": {
+"flags": []
+},
+"Army of Mist": {
+"flags": [
+"friends"
+]
+},
+"Quickening": {
+"flags": []
+},
+"Liquify": {
+"flags": [
+"SpiIm"
+]
+},
+"Frostflesh Army": {
+"flags": [
+"friends"
+]
+},
+"Iron Warriors": {
+"flags": [
+"SpiIm"
+]
+},
+"Marble Army": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Ground Army": {
+"flags": [
+"friends"
+]
+},
+"Arcane Domination": {
+"flags": [
+"enemies",
+"magic"
+]
+},
+"Disintegrate": {
+"flags": []
+},
+"Polymorph": {
+"flags": [
+"enemies",
+"UndIm",
+"InanimIm",
+"MindIm",
+"SpiIm"
+]
+},
+"Army of Giants": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Displaced Warriors": {
+"flags": [
+"friends"
+]
+},
+"Army of Bronze": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Army of Gold": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Army of Lead": {
+"flags": [
+"friends",
+"SpiIm"
+]
+},
+"Time Stop": {
+"flags": []
+},
+"Army of Rats": {
+"flags": [
+"enemies",
+"SpiIm"
+]
+},
+"Awaken Forest": {
+"flags": [
+"InanimIm"
+]
+},
+"Tangle Vines": {
+"flags": []
+},
+"Spirit Curse": {
+"flags": []
+},
+"Summon Hawk": {
+"flags": []
+},
+"Summon Storm Power": {
+"flags": []
+},
+"Summon Water Power": {
+"flags": []
+},
+"Phoenix Power": {
+"flags": []
+},
+"Summon Lesser Fire Elemental": {
+"flags": []
+},
+"Summon Lesser Air Elemental": {
+"flags": []
+},
+"Summon Lesser Water Elemental": {
+"flags": []
+},
+"Summon Earthpower": {
+"flags": []
+},
+"Summon Lesser Earth Elemental": {
+"flags": []
+},
+"Power of the Spheres": {
+"flags": []
+},
+"Conjure Phantasmal Wolves": {
+"flags": []
+},
+"Nest of Salamanders": {
+"flags": []
+},
+"School of Sharks": {
+"flags": []
+},
+"Light of the Northern Star": {
+"flags": []
+},
+"Summon Lammashtas": {
+"flags": []
+},
+"Maggots": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Strength of Gaia": {
+"flags": []
+},
+"Nest of Asps": {
+"flags": []
+},
+"Conjure Phantasmal Warriors": {
+"flags": []
+},
+"Will o' the Wisp": {
+"flags": []
+},
+"Summon Fire Elemental": {
+"flags": []
+},
+"Summon Air Elemental": {
+"flags": []
+},
+"Summon Water Elemental": {
+"flags": []
+},
+"Summon Earth Elemental": {
+"flags": []
+},
+"Ghost Grip": {
+"flags": []
+},
+"Corpse Candle": {
+"flags": []
+},
+"Howl": {
+"flags": []
+},
+"Conjure Phantasmal Beast": {
+"flags": []
+},
+"Shark Attack": {
+"flags": []
+},
+"Summon Sprites": {
+"flags": []
+},
+"Living Fire": {
+"flags": []
+},
+"Living Clouds": {
+"flags": []
+},
+"Living Water": {
+"flags": []
+},
+"Living Earth": {
+"flags": []
+},
+"Conjure Phantasmal Knight": {
+"flags": []
+},
+"Wild Growth": {
+"flags": [
+"enemies"
+]
+},
+"Temper Armors": {
+"flags": [
+"friends"
+]
+},
+"Soldiers of Steel": {
+"flags": [
+"friends"
+]
+},
+"Legions of Steel": {
+"flags": [
+"friends"
+]
+},
+"Protection from Fire": {
+"flags": []
+},
+"Levitate": {
+"flags": []
+},
+"Trueshot": {
+"flags": []
+},
+"Windrunner": {
+"flags": [
+"friends"
+]
+},
+"Protection from Lightning": {
+"flags": []
+},
+"Protection from Cold": {
+"flags": []
+},
+"Strength of Giants": {
+"flags": []
+},
+"Resist Magic": {
+"flags": []
+},
+"Animate Skeleton": {
+"flags": []
+},
+"Animate Dead": {
+"flags": []
+},
+"Protection from Poison": {
+"flags": []
+},
+"Healing Touch": {
+"flags": [
+"InanimIm"
+]
+},
+"True Sight": {
+"flags": []
+},
+"False Fetters": {
+"flags": []
+},
+"Ignite Arrows": {
+"flags": [
+"friends"
+]
+},
+"Personal Flight": {
+"flags": []
+},
+"Water Shield": {
+"flags": []
+},
+"Breath of Winter": {
+"flags": []
+},
+"Flying Shield": {
+"flags": []
+},
+"Proud Steed": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Gift of the Hare": {
+"flags": [
+"friends"
+]
+},
+"Personal Regeneration": {
+"flags": [
+"InanimIm"
+]
+},
+"Envenom Arrows": {
+"flags": [
+"friends"
+]
+},
+"Gift of the Serpent": {
+"flags": []
+},
+"Shroud of Splendor": {
+"flags": []
+},
+"Lesser Flame Ward": {
+"flags": [
+"friends"
+]
+},
+"Fire Shield": {
+"flags": []
+},
+"Arrow of the Western Wind": {
+"flags": []
+},
+"Farflight": {
+"flags": [
+"friends"
+]
+},
+"Gift of Flight": {
+"flags": []
+},
+"Lesser Thunder Ward": {
+"flags": [
+"friends"
+]
+},
+"Lesser Winter Ward": {
+"flags": [
+"friends"
+]
+},
+"Gift of Giant Strength": {
+"flags": [
+"friends"
+]
+},
+"Astral Shield": {
+"flags": []
+},
+"Second Sight": {
+"flags": []
+},
+"Raise Skeletons": {
+"flags": []
+},
+"Regeneration": {
+"flags": [
+"friends",
+"InanimIm"
+]
+},
+"Heal": {
+"flags": [
+"InanimIm"
+]
+},
+"Gift of True Sight": {
+"flags": [
+"friends"
+]
+},
+"Shroud of Bewilderment": {
+"flags": []
+},
+"Horrible Visage": {
+"flags": []
+},
+"Levitate Soldiers": {
+"flags": [
+"friends"
+]
+},
+"Trueshot Warriors": {
+"flags": [
+"friends"
+]
+},
+"Earth Shatter Hammers": {
+"flags": [
+"friends"
+]
+},
+"Shroud of Flying Shards": {
+"flags": []
+},
+"Spell Ward": {
+"flags": [
+"friends"
+]
+},
+"Astral Healing": {
+"flags": [
+"friends",
+"InanimIm",
+"MindIm"
+]
+},
+"Raise Dead": {
+"flags": []
+},
+"Immaculate Mounts": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Haste": {
+"flags": [
+"friends",
+"InanimIm"
+]
+},
+"Poison Ward": {
+"flags": [
+"friends"
+]
+},
+"Serpent Fang Arrows": {
+"flags": [
+"friends"
+]
+},
+"Gift of Splendor": {
+"flags": []
+},
+"Flaming Arrows": {
+"flags": [
+"friends"
+]
+},
+"Flame Ward": {
+"flags": [
+"friends"
+]
+},
+"Farflight Arrows": {
+"flags": [
+"friends"
+]
+},
+"Thunder Ward": {
+"flags": [
+"friends"
+]
+},
+"Winter Ward": {
+"flags": [
+"friends"
+]
+},
+"Friendly Currents": {
+"flags": []
+},
+"Quagmire": {
+"flags": []
+},
+"Giant Strength Warriors": {
+"flags": [
+"friends"
+]
+},
+"Weapons of Sharpness": {
+"flags": [
+"friends"
+]
+},
+"Gift of Spirit Sight": {
+"flags": []
+},
+"Horde of Skeletons": {
+"flags": []
+},
+"Group Regeneration": {
+"flags": [
+"friends",
+"InanimIm"
+]
+},
+"Heat from Hell": {
+"flags": []
+},
+"Wind Guide": {
+"flags": [
+"friends"
+]
+},
+"Greater Farflight": {
+"flags": [
+"friends"
+]
+},
+"Water Ward": {
+"flags": [
+"friends"
+]
+},
+"Grip of Winter": {
+"flags": []
+},
+"Earthquake Warriors": {
+"flags": [
+"friends"
+]
+},
+"Opposition": {
+"flags": [
+"magic"
+]
+},
+"Rigor Mortis": {
+"flags": []
+},
+"Hail of Serpent Fangs": {
+"flags": [
+"friends"
+]
+},
+"Relief": {
+"flags": []
+},
+"Foul Vapors": {
+"flags": []
+},
+"Steal Sight": {
+"flags": []
+},
+"Aura of Splendor": {
+"flags": []
+},
+"Hail of Burning Embers": {
+"flags": [
+"friends"
+]
+},
+"Mass Flight": {
+"flags": [
+"friends"
+]
+},
+"Steel Slice Warriors": {
+"flags": [
+"friends"
+]
+},
+"Antimagic": {
+"flags": [
+"friends"
+]
+},
+"Solar Brilliance": {
+"flags": []
+},
+"Life after Death": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Mass Regeneration": {
+"flags": [
+"InanimIm"
+]
+},
+"Serpent's Blessing": {
+"flags": [
+"friends"
+]
+},
+"Aura of Bewilderment": {
+"flags": []
+},
+"Nightmare Masks": {
+"flags": [
+"friends"
+]
+},
+"Warriors of the Dawn": {
+"flags": []
+},
+"Fire Fend": {
+"flags": [
+"friends"
+]
+},
+"Frost Fend": {
+"flags": [
+"friends"
+]
+},
+"Soaring Army": {
+"flags": [
+"friends"
+]
+},
+"Thunder Fend": {
+"flags": [
+"friends"
+]
+},
+"Fields of the Dead": {
+"flags": []
+},
+"Unraveling": {
+"flags": [
+"magic"
+]
+},
+"Army Regeneration": {
+"flags": [
+"friends",
+"InanimIm"
+]
+},
+"Mists of Deception": {
+"flags": []
+},
+"Earth Shatter Army": {
+"flags": [
+"friends"
+]
+},
+"Demon Cleansing": {
+"flags": []
+},
+"Gaia's Blessing": {
+"flags": [
+"friends"
+]
+},
+"Desiccation": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Farstrike": {
+"flags": []
+},
+"Blink": {
+"flags": []
+},
+"Communion Master": {
+"flags": []
+},
+"Communion Slave": {
+"flags": []
+},
+"Horror Mark": {
+"flags": [
+"MindIm"
+]
+},
+"Dust to Dust": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Decay": {
+"flags": []
+},
+"Frighten": {
+"flags": [],
+"morale": [
+"frighten",
+5
+]
+},
+"Seven Year Fever": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Fascination": {
+"flags": [
+"MindIm"
+]
+},
+"Personal Luck": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Curse": {
+"flags": []
+},
+"Bonds of Fire": {
+"flags": []
+},
+"Battle Fury": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Steal Breath": {
+"flags": [
+"breathers",
+"UndIm",
+"InanimIm"
+]
+},
+"Calm Emotions": {
+"flags": [
+"MindIm"
+]
+},
+"Returning": {
+"flags": [
+"friends"
+]
+},
+"Mind Burn": {
+"flags": [
+"MindIm"
+]
+},
+"Beast Fury": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Sleep": {
+"flags": [
+"UndIm",
+"DemonIm",
+"MindIm"
+]
+},
+"Rage": {
+"flags": [
+"MindIm"
+]
+},
+"Sailors' Death": {
+"flags": [
+"breathers",
+"UndIm",
+"InanimIm"
+]
+},
+"Iron Will": {
+"flags": [
+"MindIm"
+]
+},
+"Panic": {
+"flags": [
+"enemies"
+],
+"morale": [
+"frighten",
+1
+]
+},
+"Luck": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Despair": {
+"flags": [
+"enemies"
+],
+"morale": [
+"frighten",
+4
+]
+},
+"Geas": {
+"flags": [
+"MindIm"
+]
+},
+"Prison of Fire": {
+"flags": []
+},
+"Furious Warriors": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Curse of the Desert": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Paralyze": {
+"flags": [
+"MindIm"
+]
+},
+"Terror": {
+"flags": [],
+"morale": [
+"fear",
+3
+]
+},
+"Ferocity": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Touch of Madness": {
+"flags": [
+"friends",
+"InanimIm",
+"MindIm"
+]
+},
+"Rage of the Cornered Rat": {
+"flags": [
+"friends"
+]
+},
+"Wildness": {
+"flags": []
+},
+"Slumber": {
+"flags": [
+"UndIm",
+"DemonIm",
+"MindIm"
+]
+},
+"Mind Blank": {
+"flags": []
+},
+"Visions of Death": {
+"flags": []
+},
+"Gift of the Furies": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Serenity": {
+"flags": [
+"MindIm"
+]
+},
+"Soul Slay": {
+"flags": [
+"MindIm"
+]
+},
+"Leeching Darkness": {
+"flags": []
+},
+"Control the Dead": {
+"flags": [
+"enemies",
+"undead_demons",
+"DemonIm"
+]
+},
+"Charm Animal": {
+"flags": []
+},
+"Pack Ferocity": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"The Ravenous Swarm": {
+"flags": []
+},
+"Confusion": {
+"flags": [
+"MindIm"
+]
+},
+"Group Luck": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Enslave Mind": {
+"flags": [
+"MindIm"
+]
+},
+"Wither Bones": {
+"flags": [
+"undead_demons",
+"DemonIm"
+]
+},
+"Growing Fury": {
+"flags": []
+},
+"Mirror Mind": {
+"flags": []
+},
+"Unending Nightmare": {
+"flags": [
+"UndIm",
+"DemonIm",
+"MindIm"
+]
+},
+"Sandman's Blessing": {
+"flags": [
+"UndIm",
+"DemonIm",
+"MindIm"
+]
+},
+"Vortex of Returning": {
+"flags": [
+"friends"
+]
+},
+"Plague": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Fury of the Wild": {
+"flags": [
+"friends",
+"MindIm"
+]
+},
+"Charm": {
+"flags": [
+"MindIm"
+]
+},
+"Mass Confusion": {
+"flags": [
+"MindIm"
+]
+},
+"Hydrophobia": {
+"flags": [
+"UndIm",
+"InanimIm",
+"MindIm"
+]
+},
+"Soul Drain": {
+"flags": []
+},
+"Undead Mastery": {
+"flags": [
+"enemies",
+"undead_demons",
+"DemonIm"
+]
+},
+"Battle Fortune": {
+"flags": [
+"friends",
+"UndIm",
+"InanimIm"
+]
+},
+"Master Enslave": {
+"flags": [
+"enemies",
+"MindIm"
+]
+},
+"Beast Mastery": {
+"flags": [
+"enemies",
+"MindIm"
+]
+},
+"Dreamwild Legion": {
+"flags": [
+"friends",
+"UndIm",
+"InanimIm"
+]
+},
+"Legion's Demise": {
+"flags": []
+},
+"Blood Burst": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Blood Heal": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Sabbath Master": {
+"flags": []
+},
+"Sabbath Slave": {
+"flags": []
+},
+"Reinvigoration": {
+"flags": []
+},
+"Summon Imps": {
+"flags": []
+},
+"Blood Boil": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Agony": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Banish Demon": {
+"flags": [
+"undead_demons",
+"UndIm"
+]
+},
+"Hell Power": {
+"flags": []
+},
+"Leeching Touch": {
+"flags": [
+"InanimIm"
+]
+},
+"Pain Transfer": {
+"flags": []
+},
+"Blood Lust": {
+"flags": [
+"friends",
+"undead_demons",
+"UndIm"
+]
+},
+"Hellfire": {
+"flags": []
+},
+"Call Lesser Horror": {
+"flags": []
+},
+"Hellbind Heart": {
+"flags": [
+"MindIm"
+]
+},
+"Bloodletting": {
+"flags": [
+"UndIm",
+"InanimIm"
+]
+},
+"Summon Illearth": {
+"flags": []
+},
+"Harm": {
+"flags": [
+"InanimIm"
+]
+},
+"Blood Rain": {
+"flags": []
+},
+"Call Horror": {
+"flags": []
+},
+"Leech": {
+"flags": [
+"InanimIm"
+]
+},
+"Purify Blood": {
+"flags": [
+"friends"
+]
+},
+"Damage Reversal": {
+"flags": []
+},
+"Rush of Strength": {
+"flags": [
+"friends"
+]
+},
+"Life for a Life": {
+"flags": [
+"InanimIm"
+]
+},
+"Infernal Prison": {
+"flags": []
+},
+"Claws of Kokytos": {
+"flags": []
+},
+"Tangle Thicket": {
+"flags": []
+},
+"Soul Transaction": {
+"flags": [
+"MindIm"
+]
+},
+"Featherweight Army": {
+"flags": [
+"friends"
+]
+},
+"Army of Immaculate Mounts": {
+"flags": [
+"friends",
+"MindIm"
+]
+}
 }
 }
